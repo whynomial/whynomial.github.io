@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf7f1">
 <title>Chip Art Studio · Whynomial</title>
-<meta name="description" content="Creative silicon design on a two-layer pixel grid. Draw a miniature and save your artwork as an SVG.">
+<meta name="description" content="Draw a pixel miniature and save an SVG or export SKY130 artwork in GDSII and LEF.">
 <meta property="og:title" content="Chip Art Studio · Whynomial">
-<meta property="og:description" content="Creative silicon design on a two-layer pixel grid. Draw a miniature and save your artwork as an SVG.">
+<meta property="og:description" content="Draw a pixel miniature and save an SVG or export SKY130 artwork in GDSII and LEF.">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css"><script defer src="studio.js"></script>
+<link rel="stylesheet" href="site.css"><script defer src="layout.js"></script><script defer src="studio.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,17 +39,33 @@
      </div>
      <div class="views"><label><input type="checkbox" checked value="1"> Show copper</label><label><input type="checkbox" checked value="2"> Show teal</label></div>
      <div class="tools"><button id="undo" disabled>↶ Undo</button><button id="sample">Butterfly</button><button id="clear">Clear grid</button></div>
-     <button class="primary" id="save">Save artwork <span aria-hidden="true">↓</span></button>
+     <button class="primary" id="save">Save SVG <span aria-hidden="true">↓</span></button>
      <p class="status" role="status"></p>
-     <p class="fine">The colors represent two imaginary chip layers. Save the visible layers as an SVG illustration. Fabrication would require a separate physical design.</p>
+     <p class="fine">SVG keeps the visible colors. For a single metal layer, try the <a href="#mask">silicon export</a>.</p>
    </div>
  </div>
+ <section class="shelf" id="gallery"><p class="label">Gallery</p>
+   <h2>Make it yours<em>.</em></h2>
+   <p>Choose a design to open it in the grid. Undo brings back your drawing.</p>
+   <div id="examples"></div>
+ </section>
+ <section class="shelf" id="mask">
+  <p class="label">SKY130 · Layout experiment</p>
+  <h2>From pixels to metal<em>.</em></h2>
+  <p>Every visible pixel becomes one metal square, even where the colors overlap. Check the silhouette before saving both files. The GDSII contains the shapes. The LEF reserves space for them when routing wires.</p>
+  <div class="maskpreview"><div id="outline"></div><div>
+   <b id="count" aria-live="polite"></b>
+   <p>36 × 36 µm · Metal 4 · 1.4 µm squares</p>
+   <div class="tools"><button id="gds">Save GDSII ↓</button><button id="lef">Save LEF ↓</button></div>
+  </div></div>
+  <p class="fine">This artwork needs placement and design rule checks in a complete chip before fabrication. <a href="https://tinytapeout.com/guides/creating-silicon-art/">Read the Tiny Tapeout art guide ↗</a></p>
+ </section>
  <noscript>Enable JavaScript to use the drawing tools.</noscript>
 </section>
 </main>
 <footer class="wrap">
  <a class="brand" href="index.html" aria-label="Whynomial home"><img src="whynomial.svg" width="184" height="46" alt="Whynomial"></a>
- <div><a href="index.html#collections">All programs</a><a href="games.html">Chip games</a><a href="concepts.html">Chip concept map</a><a href="educators.html">For educators</a></div>
+ <div><a href="index.html#collections">All programs</a><a href="games.html">Chip games</a><a href="concepts.html">Chip concept map</a><a href="educators.html">For educators</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div>
 </footer>
 </body>
 </html>

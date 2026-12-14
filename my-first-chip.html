@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7f1">
+<title>My first real chip · First Silicon</title>
+<meta name="description" content="Design an adder, test it and trace the wires of a routed SKY130 layout.">
+<meta property="og:title" content="My first real chip · First Silicon">
+<meta property="og:description" content="Design an adder, test it and trace the wires of a routed SKY130 layout.">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+ <a class="brand" href="index.html" aria-label="Whynomial home"><img src="whynomial.svg" width="184" height="46" alt="Whynomial"></a>
+ <nav aria-label="Whynomial programs"><a href="https://spookyqubits.com/">SpookyQubits</a><a href="CleverChips.html">CleverChips</a><a href="FirstSilicon.html">First Silicon</a><a href="ChipArtStudio.html">Chip Art Studio</a></nav>
+ <a class="outline" href="educators.html">For educators <span aria-hidden="true">→</span></a>
+</header>
+<main id="main"><section class="wrap journey">
+  <div class="start">
+    <div>
+      <p class="label">First Silicon · Guided project</p>
+      <h1>My first real chip<em>.</em></h1>
+      <p class="intro">Meet Pip, a tiny calculator with two switches and two lights. Design its circuit, try every addition and see where the wires run on a real chip layout.</p>
+      <div class="actions"><a class="primary" href="FirstSilicon.html#adder/1" id="build">Build Pip →</a><a class="text" href="#board">Try the board ↓</a></div>
+      <p id="progress" class="fine">Start with two gates in Adder Builder. No coding required.</p>
+    </div>
+    <img src="adder.svg" width="480" height="246" alt="Pip’s two inputs and result lights">
+  </div>
+  <section class="shelf">
+    <p class="label">01 · Choose gates</p>
+    <h2>What happens when both switches are on?</h2>
+    <p>Pick a gate for each light in Adder Builder. Predict the total and select <b>Test circuit</b>. If a row fails, change one gate and test again. When all four pass, save the Verilog file. It describes the gates you chose in a language chip design tools can read.</p>
+    <div class="shortcuts"><a href="FirstSilicon.html#adder/1">Pip · Half adder →</a><a href="FirstSilicon.html#chips">My saved chips →</a></div>
+  </section>
+  <section class="shelf" id="board">
+    <p class="label">02 · Simulate Pip</p>
+    <h2>Try all four sums<em>.</em></h2>
+    <p>Predict the result before you flip a switch. The left light is worth two. The right light is worth one. Can you make both light up at once?</p>
+    <div class="bench">
+      <div class="instrument">
+        <div class="bench-pair">
+          <button id="a" aria-pressed="false">A <b>0</b><small>IN 0</small></button>
+          <button id="b" aria-pressed="false">B <b>0</b><small>IN 1</small></button>
+        </div>
+        <div class="bench-pair">
+          <div>Twos<b id="carry">0</b><small>OUT 1</small></div>
+          <div>Ones<b id="sum">0</b><small>OUT 0</small></div>
+        </div>
+        <output id="display" aria-live="polite"></output>
+      </div>
+      <div class="logbook">
+        <table aria-label="Observed cases for Pip"><thead><tr><th>A</th><th>B</th><th>Twos</th><th>Ones</th><th>Total</th></tr></thead><tbody></tbody></table>
+        <p id="visited" role="status"></p>
+      </div>
+    </div>
+    <details><summary>Why can’t both lights be on?</summary><p>Both lights would mean three. The largest input is 1 + 1, which makes two. XOR turns on the ones light for exactly one input. AND turns on the twos light for both inputs.</p></details>
+  </section>
+  <section class="shelf">
+    <p class="label">03 · From logic to layout</p>
+    <h2>Find the two gates<em>.</em></h2>
+    <p>Follow the inputs from the right edge of this enlarged detail. The lines trace routes from Pip’s SKY130 layout. Flip A or B. Teal shows a high input and gold shows a high output.</p>
+    <div class="route-controls"><button id="route-a" aria-pressed="false">A · 0</button><button id="route-b" aria-pressed="false">B · 0</button><output id="route-result" aria-live="polite"></output></div>
+    <figure class="routes"><svg viewBox="0 0 640 185" role="img" aria-label="Pip routing detail, inputs A and B on the right feed XOR above AND. Ones and twos leave on the left." xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(-878 1166) scale(.01 -.01)" stroke-linecap="round">
+    <rect x="97520" y="106080" height="2720" width="5980" rx="280" fill="#465d78"/>
+    <rect x="98440" y="103360" height="2720" width="4600" rx="280" fill="#465d78"/><rect x="139380" y="106080" width="3680" height="2720" rx="320" fill="#314458"/><rect x="135700" y="106080" width="3680" height="2720" rx="320" fill="#314458"/><rect x="103500" y="106080" width="1840" height="2720" rx="320" fill="#314458"/><rect x="95680" y="106080" width="1840" height="2720" rx="320" fill="#314458"/><g data-signal="a"><path d="M138460 109820L138460 111020" stroke="currentColor" stroke-width="290"/><path d="M138460 109820L139610 109820" stroke="currentColor" stroke-width="290"/><path d="M139610 107270L139610 109820" stroke="currentColor" stroke-width="290"/><circle cx="138460" cy="109820" r="230" fill="currentColor"/><circle cx="139610" cy="109820" r="230" fill="currentColor"/><circle cx="139610" cy="107270" r="230" fill="currentColor"/><circle cx="139610" cy="107270" r="230" fill="currentColor"/><path d="M101430 107270L101430 107610" stroke="currentColor" stroke-width="290"/><path d="M101430 107610L142830 107610" stroke="currentColor" stroke-width="290"/><path d="M99130 104890L100050 104890" stroke="currentColor" stroke-width="290"/><path d="M99130 104890L99130 107270" stroke="currentColor" stroke-width="290"/><circle cx="142830" cy="107610" r="230" fill="currentColor"/><circle cx="100050" cy="104890" r="230" fill="currentColor"/><circle cx="99130" cy="104890" r="230" fill="currentColor"/><circle cx="99130" cy="107270" r="230" fill="currentColor"/></g><g data-signal="b"><path d="M135700 109820L135700 111020" stroke="currentColor" stroke-width="290"/><path d="M135700 109820L136850 109820" stroke="currentColor" stroke-width="290"/><path d="M136850 107270L136850 109820" stroke="currentColor" stroke-width="290"/><path d="M135930 107270L136850 107270" stroke="currentColor" stroke-width="290"/><circle cx="135700" cy="109820" r="230" fill="currentColor"/><circle cx="136850" cy="109820" r="230" fill="currentColor"/><circle cx="136850" cy="107270" r="230" fill="currentColor"/><circle cx="135930" cy="107270" r="230" fill="currentColor"/><path d="M98210 106930L98210 107270" stroke="currentColor" stroke-width="290"/><path d="M98210 106930L139150 106930" stroke="currentColor" stroke-width="290"/><path d="M100970 104890L101430 104890" stroke="currentColor" stroke-width="290"/><path d="M101430 104890L101430 106590" stroke="currentColor" stroke-width="290"/><path d="M101430 106590L101430 106930" stroke="currentColor" stroke-width="290"/><circle cx="98210" cy="107270" r="230" fill="currentColor"/><circle cx="139150" cy="106930" r="230" fill="currentColor"/><circle cx="100970" cy="104890" r="230" fill="currentColor"/><circle cx="101430" cy="104890" r="230" fill="currentColor"/><circle cx="101430" cy="106590" r="230" fill="currentColor"/></g><g data-signal="sum"><path d="M103270 107270L103730 107270" stroke="currentColor" stroke-width="290"/><circle cx="103730" cy="107270" r="230" fill="currentColor"/><circle cx="103270" cy="107270" r="230" fill="currentColor"/><path d="M104650 108290L104650 111180" stroke="currentColor" stroke-width="290"/><path d="M94300 110500L94300 111020" stroke="currentColor" stroke-width="290"/><path d="M94300 110500L94300 111180" stroke="currentColor" stroke-width="290"/><path d="M94300 111180L104650 111180" stroke="currentColor" stroke-width="290"/><circle cx="104650" cy="108290" r="230" fill="currentColor"/><circle cx="104650" cy="108290" r="230" fill="currentColor"/><circle cx="104650" cy="111180" r="230" fill="currentColor"/><circle cx="94300" cy="110500" r="230" fill="currentColor"/></g><g data-signal="carry"><path d="M97290 105570L99130 105570" stroke="currentColor" stroke-width="290"/><path d="M97290 105570L97290 107270" stroke="currentColor" stroke-width="290"/><circle cx="99130" cy="105570" r="230" fill="currentColor"/><circle cx="97290" cy="105570" r="230" fill="currentColor"/><circle cx="97290" cy="107270" r="230" fill="currentColor"/><circle cx="97290" cy="107270" r="230" fill="currentColor"/><path d="M94530 108290L96370 108290" stroke="currentColor" stroke-width="290"/><path d="M94530 108290L94530 108460" stroke="currentColor" stroke-width="290"/><path d="M91540 108460L94530 108460" stroke="currentColor" stroke-width="290"/><path d="M91540 108460L91540 111020" stroke="currentColor" stroke-width="290"/><circle cx="96370" cy="108290" r="230" fill="currentColor"/><circle cx="94530" cy="108290" r="230" fill="currentColor"/><circle cx="94530" cy="108460" r="230" fill="currentColor"/><circle cx="91540" cy="108460" r="230" fill="currentColor"/></g></g>
+    <g fill="#fffefa" font-family="system-ui,sans-serif" font-weight="600" font-size="16" text-anchor="middle">
+      <text x="38" y="33">Twos</text><text x="92" y="33">Ones</text>
+      <text x="478" y="33">B</text><text x="507" y="33">A</text>
+      <text x="211" y="78">XOR</text><text x="211" y="135">AND</text>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" d="M188 73H129V80 M188 130H148 M80 37L65 50"/>
+    </g></svg><figcaption>Top edge of Pip · Routes simplified and widened for visibility. The small blocks beside the gates help drive the signals.</figcaption></figure>
+    <p><a href="#board">Change the inputs ↑</a> · <a href="pip-layout.png">Open the full layout ↗</a></p>
+    <p>Whynomial connected the two gate functions to chip pins and used LibreLane to place and wire the circuit in a 161 × 111.52 µm tile. The source and the routed circuit each passed 2,048 input and control combinations in simulation. The layout matched the circuit and passed all 19 local Tiny Tapeout prechecks.</p>
+    <details><summary>How would this become a physical chip?</summary>
+      <p>In the <a href="https://github.com/TinyTapeout/ttsky-verilog-template">Tiny Tapeout SKY130 template</a>, map A and B to inputs 0 and 1. Send ones and twos to outputs 0 and 1. Tie the remaining outputs low and disable bidirectional drivers. The game’s Verilog describes the arithmetic. A wrapper adds those connections.</p>
+      <p>Rebuild the wrapped design for the chosen fabrication run, review the layout checks and rerun the tests on its gates. An instructor would then review submission terms, costs and timing before ordering. On a returned board, select Pip and compare each switch setting with your table.</p>
+      <p><b>Current stage</b> · Local layout and simulation. No fabrication order has been placed.</p>
+    </details>
+  </section>
+  <section class="shelf"><p class="label">Explore further</p>
+    <h2>What changes with a third input?</h2>
+    <p>Try adding one more switch with Duo, then connect two columns with Nova. These projects run in the simulator.</p>
+    <div class="shortcuts"><a href="FirstSilicon.html#adder/2">Duo · Full adder →</a><a href="FirstSilicon.html#adder/3">Nova · Two-bit adder →</a></div>
+  </section>
+</section>
+</main>
+<footer class="wrap">
+ <a class="brand" href="index.html" aria-label="Whynomial home"><img src="whynomial.svg" width="184" height="46" alt="Whynomial"></a>
+ <div><a href="index.html#collections">All programs</a><a href="games.html">Chip games</a><a href="concepts.html">Chip concept map</a><a href="educators.html">For educators</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div>
+</footer>
+</body>
+</html>

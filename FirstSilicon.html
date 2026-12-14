@@ -902,7 +902,7 @@ div.legend{display:flex;flex-wrap:wrap;gap:3px 12px}
     main.innerHTML=`<section class="home">
       <div class="intro">
         <div class="title">${traces}<h1>First <span>Silicon</span></h1>${traces}</div>
-        <p>Design an adder and export it as Verilog. Explore layout and production in two simulations.</p>
+        <p>Design an adder and export it as Verilog. Explore layout and production in two simulations.</p><p><a href="my-first-chip.html" style="text-decoration:underline;font-weight:700">My first real chip · Guided project →</a></p>
       </div>
       <div class="cards">${games.map((game,g)=>{
         const next=E.chips.findIndex((_,l)=>!best[key(g,l)]);
@@ -992,7 +992,7 @@ div.legend{display:flex;flex-wrap:wrap;gap:3px 12px}
       const celebrate=()=>{
         modal(next===undefined?'All nine stars!':E.nick[l]+' · Challenge complete',`
           <div class="trophy">${star(true,56)}<div><b>${verdict}</b><span>${clean?'✓ Clean solve':run.tries+(run.tries===1?' try':' tries')+(run.hint?' · Hint used':'')} · ${Object.keys(best).length}/9 stars</span></div></div>
-          <p>${lesson}</p>
+          <p>${lesson}</p>${g===0&&l===0?'<a class="textbtn" href="my-first-chip.html#board">Trace Pip’s real layout →</a>':''}
           ${g===0?'<div class="demo-actions"><button id="probe" class="mini">Try my chip</button><button id="download" class="textbtn">'+icon('down',18)+' Download circuit (.v)</button></div>':''}
           <div class="ends"><a class="btn major" href="${nextLink}">${nextName} ${icon('arrow',18)}</a>
           <div class="spread"><button class="mini" id="again">Play again</button>
