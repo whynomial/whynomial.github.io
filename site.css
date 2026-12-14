@@ -216,3 +216,111 @@ body:has(.teach) footer,body:has(.offline) footer{margin-top:0;border:0;padding-
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 @media print{.top,footer,.ribbon,.filterbar,.steps,.offline{display:none}.collection,.game,.node{break-inside:avoid}.wrap{width:100%}}
+
+/* Whynomial's four programs */
+.program-home{scroll-margin-top:100px}
+.banner{text-align:center;padding:42px 0 38px}
+.banner .label{margin-bottom:12px}
+.banner div{display:flex;align-items:center;justify-content:center;gap:28px}
+.branches{width:clamp(45px,8vw,115px);flex-shrink:0}
+.branches:last-child{transform:scaleX(-1)}
+.banner h1{font-size:clamp(41px,4.5vw,66px)}
+.program{display:grid;align-items:center;grid-template-columns:1.32fr 1fr;grid-template-rows:auto 1fr auto;gap:13px 6px;padding:clamp(22px,2vw,31px);border:1px solid var(--border);background:var(--bg);border-radius:20px;position:relative;scroll-margin-top:18px}
+.spookyqubits{--bg:#f0ebfb;--border:#d8cfee;--fg:#66478e}
+.cleverchips{--bg:#e1f4ea;--border:#c4e0cf;--fg:#13614b}
+.first-silicon{--bg:#e5eefc;--border:#cbd9ef;--fg:#245280}
+.chip-art-studio{--bg:#ffefdc;--border:#efd4b9;--fg:#92460c}
+.program h2{font-size:clamp(28px,2.55vw,37px);letter-spacing:-.025em}
+.program h2 a:after{content:"";position:absolute;inset:0;border-radius:20px}
+.program h2 a:hover{color:inherit}
+.specialty{font-weight:700;font-size:15px;color:var(--fg);margin-top:5px}
+.program img{grid-column:2;grid-row:1/4;justify-self:center;pointer-events:none;width:100%;transition:transform .22s}
+.program .desc{align-self:start;margin-bottom:4px;line-height:1.55}
+.program .primary{position:relative;justify-self:start;min-height:44px;padding:10px 16px;font-size:13px;gap:18px}
+@media(hover:hover){.program:hover img{transform:translateY(-4px) rotate(-2deg)}.program:hover .primary{background:#ae0000}}
+.launchers{margin-top:50px;border-top:1px solid var(--line);padding-top:34px}
+.launchers h2{font-size:34px;margin-bottom:26px}
+.launchers h3{font-size:20px;letter-spacing:-.015em}
+.launchers .plays{gap:0 18px}
+.launchers a{font-size:14px;font-weight:600;line-height:1.4;display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-decoration-color:#c4bbb0;text-underline-offset:4px;gap:6px;scroll-margin-top:30px}
+.launchers .grid{gap:22px 30px}
+.top nav a{white-space:nowrap}
+.studio{max-width:1020px;padding-top:40px}
+.studio h1{font-size:clamp(38px,4.5vw,60px)}
+.studio .intro{max-width:760px;margin-top:12px}
+.workshop{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(26px,4vw,62px)}
+.die{width:100%;max-width:490px;padding:5% 5% 0;background:#142b3c;border:3px solid #142b3c;border-radius:22px;box-shadow:inset 0 0 0 4px #ffb657,0 6px #3c4851;margin:auto;text-align:center}
+.die span{display:block;padding:11px 0 12px;color:#ffcc87;letter-spacing:.15em;text-transform:uppercase;font:bold 11px/1.5 Menlo,monospace}
+#pixels{width:100%;display:grid;grid-template-columns:repeat(16,1fr);touch-action:none;user-select:none;-webkit-user-select:none;background:#142b3c}
+#pixels button{padding:0;border:0;box-shadow:inset 0 0 0 .5px #fff3;cursor:crosshair;aspect-ratio:1;min-width:0;touch-action:none}
+#pixels button:focus-visible,#pixels button:hover{z-index:1;outline:2px solid #fff;outline-offset:-2px}
+.controls h2{font-size:30px;letter-spacing:-.025em}
+.controls p{margin-top:10px;color:#49524e}
+.controls button{border:0}
+.pens,.views,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0}
+.pens button,.tools button{display:inline-flex;background:#fffefa;border-radius:10px;border:1px solid #c7c5bb;align-items:center;justify-content:center;gap:9px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:650}
+.pens button{flex:1}
+.pens i{width:19px;height:19px;border-radius:5px;background:#ffb657;box-shadow:inset 0 0 0 1px #0002}
+.pens button+button i{background:#6be2d3}
+.pens button[aria-pressed=true]{background:#142b3c;color:white;border-color:#142b3c}
+.views{justify-content:space-between;gap:5px 15px;font-weight:600;font-size:14px}
+.views label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.views input{accent-color:#142b3c;width:17px;height:17px;margin:0}
+.tools button:enabled:hover{border-color:#142b3c}
+.controls button:disabled{opacity:.5;cursor:default}
+.controls .status{color:var(--red);font-size:14px}
+.controls .fine{font-size:13px;margin-top:15px}
+@media(max-width:1100px){
+ .top{gap:20px}.top nav{gap:18px}
+ .program{grid-template-columns:1.4fr 1fr;padding:22px;gap:10px}
+ .program .desc{font-size:14px}
+ .program h2{font-size:27px}
+ .specialty{font-size:14px}
+ .program .identity{grid-column:1/-1}
+ .program img{grid-row:2/4}
+}
+@media(max-width:940px){
+ .top{min-height:0;flex-wrap:wrap;justify-content:space-between;padding:14px 0 4px;gap:5px 14px}
+ .top nav{order:3;flex-basis:100%;margin:0;justify-content:space-between;max-width:none}
+ .program .primary{gap:10px;font-size:13px;padding-inline:12px}
+ .banner{padding:34px 0 29px}
+ .program{grid-template-columns:1.6fr 1fr;gap:10px 0;padding:18px}
+ .filterbar{flex-wrap:wrap}
+}
+@media(max-width:735px){
+ .program{grid-template-columns:1.4fr 1fr;gap:12px;padding:22px}
+ .program .identity{grid-column:1}
+ .program img{grid-row:1/4}
+ .workshop{grid-template-columns:1fr}
+ .studio{max-width:500px}
+ .banner div{gap:12px}
+ .banner h1{font-size:clamp(34px,5.5vw,40px)}
+}
+@media(max-width:570px){
+ .top nav{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px;margin-top:5px;border-top:1px solid var(--line);font-size:14px}
+ .top nav a{text-align:center;padding:9px 0}
+ .top nav a:nth-child(odd){border-right:1px solid var(--line)}
+ .banner .label{font-size:10px}
+ .banner{padding:28px 0 25px}
+ .banner h1{font-size:clamp(32px,8.4vw,42px)}
+ .program{padding:19px;gap:11px 5px;grid-template-columns:1.65fr 1fr}
+ .program .identity{grid-column:1/-1}
+ .program img{grid-row:2/4}
+ .program .primary{font-size:12px}
+ .program .desc{margin-bottom:0}
+ .programs{gap:16px}
+ .launchers{margin-top:36px}
+ .launchers .plays{gap:0 16px}
+ .launchers h2{font-size:28px}
+ .studio{padding-top:24px}
+ .tools{gap:7px}
+ .tools button{font-size:14px;padding-inline:9px}
+}
+@media(max-width:374px){
+ .program{padding:16px;gap:10px 4px}
+ .program .primary{grid-column:1/-1}
+ .program img{grid-row:2}
+ .tools button{padding-inline:8px;font-size:13px}
+ .views{font-size:13px}
+ .outline{font-size:11px}
+}

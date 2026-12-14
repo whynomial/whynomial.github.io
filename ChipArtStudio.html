@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7f1">
+<title>Chip Art Studio · Whynomial</title>
+<meta name="description" content="Creative silicon design on a two-layer pixel grid. Draw a miniature and save your artwork as an SVG.">
+<meta property="og:title" content="Chip Art Studio · Whynomial">
+<meta property="og:description" content="Creative silicon design on a two-layer pixel grid. Draw a miniature and save your artwork as an SVG.">
+<meta property="og:type" content="website">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><script defer src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+ <a class="brand" href="index.html" aria-label="Whynomial home"><img src="whynomial.svg" width="184" height="46" alt="Whynomial"></a>
+ <nav aria-label="Whynomial programs"><a href="https://spookyqubits.com/">SpookyQubits</a><a href="CleverChips.html">CleverChips</a><a href="FirstSilicon.html">First Silicon</a><a href="ChipArtStudio.html" aria-current="page">Chip Art Studio</a></nav>
+ <a class="outline" href="educators.html">For educators <span aria-hidden="true">→</span></a>
+</header>
+<main id="main"><section class="wrap studio">
+ <div class="pagehead">
+  <p class="label">Creative silicon design</p>
+  <h1>Chip Art Studio<em>.</em></h1>
+  <p class="intro">Draw a miniature on two layers. Where the copper and teal shapes overlap, the pixels turn pink.</p>
+ </div>
+ <div class="workshop">
+   <div class="die">
+     <div id="pixels" role="group" aria-label="16 by 16 drawing area" aria-describedby="instructions" data-example="0000000000000000000001000010000001110010010011100122100110012210012221133112221001233213312332100012321331232100000122133122100000001113311100000001221331221000001232133123210000132213312231000012210110122100000110011001100000000000000000000000000000000000"></div>
+     <span>Whynomial &nbsp; ✦ &nbsp; 16 × 16</span>
+   </div>
+   <div class="controls">
+     <h2>Draw a layer</h2>
+     <p id="instructions">Pick a color, then tap or drag across the grid. Tap a filled pixel to erase that color. On a keyboard, use the arrows and Space.</p>
+     <div class="pens">
+      <button data-pen="1" aria-pressed="true"><i></i>Copper</button>
+      <button data-pen="2" aria-pressed="false"><i></i>Teal</button>
+     </div>
+     <div class="views"><label><input type="checkbox" checked value="1"> Show copper</label><label><input type="checkbox" checked value="2"> Show teal</label></div>
+     <div class="tools"><button id="undo" disabled>↶ Undo</button><button id="sample">Butterfly</button><button id="clear">Clear grid</button></div>
+     <button class="primary" id="save">Save artwork <span aria-hidden="true">↓</span></button>
+     <p class="status" role="status"></p>
+     <p class="fine">The colors represent two imaginary chip layers. Save the visible layers as an SVG illustration. Fabrication would require a separate physical design.</p>
+   </div>
+ </div>
+ <noscript>Enable JavaScript to use the drawing tools.</noscript>
+</section>
+</main>
+<footer class="wrap">
+ <a class="brand" href="index.html" aria-label="Whynomial home"><img src="whynomial.svg" width="184" height="46" alt="Whynomial"></a>
+ <div><a href="index.html#collections">All programs</a><a href="games.html">Chip games</a><a href="concepts.html">Chip concept map</a><a href="educators.html">For educators</a></div>
+</footer>
+</body>
+</html>
