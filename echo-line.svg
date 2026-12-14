@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="205" viewBox="0 0 400 205" fill="none" stroke="#203237" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.25" fill="#594526" stroke="none" opacity=".14"/></pattern>
+  <g id="glint"><path d="M0-12Q1-2 10 0Q1 2 0 12Q-2 2-10 0Q-2-2 0-12Z" fill="#ffcc48" stroke-width="2.2"/></g>
+  <g id="note"><path d="M-7 11v-24l26-6V6" stroke-width="4"/><ellipse cx="-14" cy="11" rx="8" ry="6" fill="#ec86ab"/><ellipse cx="12" cy="6" rx="8" ry="6" fill="#ec86ab"/></g>
+  <g id="square"><path d="M-20-41v82M0-41v82M20-41v82M-41-20h82M-41 0h82M-41 20h82" stroke-width="11"/><path d="M-20-40v80M0-40v80M20-40v80M-40-20h80M-40 0h80M-40 20h80" stroke="#ffcb68" stroke-width="5.4"/>
+<rect x="-33" y="-30" width="68" height="66" rx="13" fill="#1b9186"/>
+<rect x="-34" y="-34" width="66" height="64" rx="12" fill="#66ddbf"/>
+<rect x="-25" y="-25" width="48" height="46" rx="8" fill="#fff8df"/>
+<path d="M-12-9v6m21-6v6M-8 6q6 8 13 0" stroke-width="4"/><path d="M-19 4h3m29 0h3" stroke="#f6997f" stroke-width="4"/></g>
+  <g id="headset"><path d="M-47 0v-9a47 47 0 0 1 94 0v9" stroke-width="10"/><path d="M-47 0v-9a47 47 0 0 1 94 0v9" stroke="#a887e8" stroke-width="4"/>
+<rect x="-52" y="-14" width="17" height="39" rx="7" fill="#9773dc"/><rect x="34" y="-14" width="17" height="39" rx="7" fill="#9773dc"/><path d="M-46-6v19m86-19v19" stroke="#ffebec" stroke-width="3"/></g>
+  <g id="bell"><circle cy="33" r="11" fill="#ff8766"/><circle cy="-42" r="8" fill="#ffcf50"/><path d="M-42 21C-24 10-43-35 0-35S24 10 42 21Z" fill="#ffcf50"/><rect x="-45" y="20" width="90" height="13" rx="6" fill="#ffb736"/>
+<path d="M-21-8Q-20-20-9-22" stroke="white" stroke-width="5"/><path d="M-54-24q2-12 14-20m90 18q-1-9-10-18M-65-28q2-16 16-26m112 26q-3-15-16-26" stroke="#8360b8"/></g>
+</defs>
+<rect width="400" height="205" fill="#eae4fb" stroke="none"/>
+<rect width="400" height="205" fill="url(#dot)" stroke="none"/>
+<path d="M-10 92 Q48 57 114 88 T251 89T414 90" stroke="#cec0e1" stroke-width="1.7" opacity=".8"/><path d="M-10 104 Q48 69 114 100 T251 101T414 102" stroke="#cec0e1" stroke-width="1.7" opacity=".8"/><path d="M-10 116 Q48 81 114 112 T251 113T414 114" stroke="#cec0e1" stroke-width="1.7" opacity=".8"/><path d="M-10 128 Q48 93 114 124 T251 125T414 126" stroke="#cec0e1" stroke-width="1.7" opacity=".8"/><path d="M-10 140 Q48 105 114 136 T251 137T414 138" stroke="#cec0e1" stroke-width="1.7" opacity=".8"/>
+<ellipse cx="201" cy="167" rx="114" ry="9" fill="#b79ad6" opacity=".39" stroke="none"/>
+<use href="#glint" transform="translate(64 120) rotate(0) scale(0.89)"/>
+<use href="#glint" transform="translate(327 64) rotate(0) scale(1)"/>
+<use href="#glint" transform="translate(102 42) rotate(0) scale(0.68)"/>
+<use href="#note" transform="translate(284 49) rotate(10) scale(0.67)"/>
+<use href="#note" transform="translate(84 89) rotate(-12) scale(0.67)"/>
+<use href="#square" transform="translate(274 120) rotate(9) scale(0.99)"/>
+<use href="#headset" transform="translate(274 120) rotate(9) scale(0.99)"/>
+<use href="#bell" transform="translate(160 112) rotate(-13) scale(1.12)"/>
+
+</svg>

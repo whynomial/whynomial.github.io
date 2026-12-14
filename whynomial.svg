@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2346" height="586" viewBox="-32 -72 1173 293" role="img" aria-labelledby="title desc">
+<title id="title">Whynomial</title>
+<desc id="desc">The articulated W holds a teal neural network. Navy letters complete the Whynomial wordmark, with a matching teal dot over the i.</desc>
+<g id="symbol" fill="#0B203D" transform="translate(0 -39.65) scale(0.233397) translate(-99 -137)">
+  <g id="network" fill="#00AD9B">
+    <path d="M336 278L626 173 916 278 626 307 336 278 626 440 916 278M336 417L626 173 916 417 626 307 336 417 626 440 916 417" fill="none" stroke="#00AD9B" stroke-width="10"/>
+    <circle cx="336" cy="278" r="36"/>
+    <circle cx="336" cy="417" r="36"/>
+    <circle cx="626" cy="173" r="36"/>
+    <circle cx="626" cy="307" r="36"/>
+    <circle cx="626" cy="440" r="36"/>
+    <circle cx="916" cy="278" r="36"/>
+    <circle cx="916" cy="417" r="36"/>
+  </g>
+  <g id="robotic-w" fill="#0B203D">
+    <defs>
+      <g id="bearing">
+        <circle r="88"/>
+        <circle r="65" fill="#00AD9B"/>
+        <circle r="54"/>
+        <circle r="41" fill="#00AD9B"/>
+        <path d="M0-22L19-11V11L0 22-19 11V-11Z"/>
+      </g>
+      <g id="hinge">
+        <circle r="12" fill="#00AD9B"/>
+        <circle r="4.2"/>
+      </g>
+    </defs>
+    <g id="arm">
+      <g id="inner-link" transform="translate(626 572) rotate(38.51693)">
+        <path d="M-59 9H59L66 317 57 376H-57L-66 317Z"/>
+        <g fill="#00AD9B">
+          <path d="M-22 111H22L35 125V247L25 258H-25L-35 247V125Z"/>
+          <path d="M-29 266H29L56 290V341H-56V290Z"/>
+        </g>
+        <rect x="-12" y="133" width="24" height="105" rx="12"/>
+      </g>
+      <g id="outer-link" transform="translate(172 412) rotate(-25.85397)">
+        <path d="M-58 0H58L66 78 65 91 75 420V465L57 505H-57L-75 465V420L-65 91-66 78Z"/>
+        <g fill="#00AD9B">
+          <path d="M-57 30H57V78L31 101H-31L-57 78Z"/>
+          <path d="M-23 109H23L35 127V368L24 380H-24L-35 368V127Z"/>
+          <path d="M-27 388H27L66 417V459H-66V417Z"/>
+        </g>
+        <rect x="-12" y="135" width="24" height="219" rx="12"/>
+      </g>
+      <g id="gripper">
+        <path d="M154 251H198V304H206V326H201V400H151V326H146V304H154Z"/>
+        <path fill="#00AD9B" d="M167 273H185V304H167ZM151 310H201V320H151ZM158 326H194V366H158Z"/>
+        <path d="M150 255L173 218 246 188 314 215 307 249 247 239 205 265A28 28 0 0 1 150 255Z"/>
+        <path fill="#00AD9B" d="M171 237L179 224 245 196 247 201 199 239Q184 233 171 237Z"/>
+        <path d="M181 358L243 316 301 310 309 341 260 358 225 394Z"/>
+        <use xlink:href="#hinge" x="179" y="258"/>
+        <use xlink:href="#hinge" x="258" y="217"/>
+        <use xlink:href="#hinge" x="256" y="338"/>
+        <g fill="#00AD9B" stroke="#0B203D" stroke-width="5.5" stroke-linejoin="round">
+          <path d="M305 213L330 223 326 246 300 248Z"/>
+          <path d="M296 309L319 310 328 332 304 342Z"/>
+        </g>
+      </g>
+      <use xlink:href="#bearing" transform="translate(172 412) scale(.83)"/>
+      <use xlink:href="#bearing" transform="translate(392 866)"/>
+    </g>
+    <use xlink:href="#arm" transform="translate(1252 0) scale(-1 1)"/>
+    <path id="collar" fill="#00AD9B" d="M558 572L534 604 538 635 585 672 608 671 626 644Z"/>
+    <use xlink:href="#collar" transform="translate(1252 0) scale(-1 1)"/>
+    <use xlink:href="#bearing" transform="translate(626 572) scale(.93)"/>
+  </g>
+
+</g>
+<g fill="#0B203D" transform="translate(254 150) skewX(0) scale(1 1) translate(-221 -150)">
+<g fill="#0B203D">
+<path id="h" d="M223 0H254Q256 0 256 2V53C263 43 273 37 287 37C310 37 322 54 322 79V148Q322 150 320 150H289Q287 150 287 148V87C287 75 282 69 272 69C262 69 256 76 256 88V148Q256 150 254 150H223Q221 150 221 148V2Q221 0 223 0Z"/>
+<path id="y" d="M331 40H366Q368 40 369 42L388 98 409 42Q410 40 412 40H445Q448 40 447 43L384 187Q383 189 380 189H346Q343 189 345 186L369 138 329 43Q328 40 331 40Z"/>
+</g>
+<g fill="#0B203D">
+<path id="n" d="M456 40H486Q488 40 488 42V54C495 43 506 37 520 37C543 37 555 54 555 79V148Q555 150 553 150H522Q520 150 520 148V87C520 75 515 69 505 69C495 69 489 76 489 88V148Q489 150 487 150H456Q454 150 454 148V42Q454 40 456 40Z"/>
+<path id="o" fill-rule="evenodd" d="M621 37A56 58 0 1 0 621 153A56 58 0 1 0 621 37ZM621 70A22 25 0 1 0 621 120A22 25 0 1 0 621 70Z"/>
+<path id="m" d="M691 40H721Q723 40 723 42V53C730 43 740 37 753 37C768 37 777 44 782 54C790 43 800 37 815 37C838 37 850 54 850 79V148Q850 150 848 150H817Q815 150 815 148V87C815 75 810 69 801 69C792 69 787 76 787 88V148Q787 150 785 150H754Q752 150 752 148V87C752 75 747 69 738 69C729 69 724 76 724 88V148Q724 150 722 150H691Q689 150 689 148V42Q689 40 691 40Z"/>
+<rect id="i" x="866" y="44" width="35" height="106" rx="2"/>
+<g id="i-dot"><circle cx="883.5" cy="13" r="22.4" fill="#00AD9B"/><path d="M883.5 1.5L893.45 7.25V18.75L883.5 24.5L873.55 18.75V7.25Z" fill="#0B203D"/></g>
+<path id="a" fill-rule="evenodd" d="M991 40H1022Q1024 40 1024 42V148Q1024 150 1022 150H991Q989 150 989 148V138Q980 153 960 153C933 153 913 128 913 95C913 62 933 37 960 37Q980 37 989 52V42Q989 40 991 40ZM969 70A22 25 0 1 0 969 120A22 25 0 1 0 969 70Z"/>
+<rect id="l" x="1040" width="36" height="150" rx="2"/>
+</g>
+
+</g>
+</svg>

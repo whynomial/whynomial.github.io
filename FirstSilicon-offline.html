@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f0">
+  <meta name="description" content="Play three chip design games. Add binary numbers, fit a circuit on a tile and plan a production run.">
+  <title>First Silicon · Whynomial</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxwYXRoIGQ9Ik0xMiAydjQ0TTI0IDJ2NDRNMzYgMnY0NE0yIDEyaDQ0TTIgMjRoNDRNMiAzNmg0NCIgc3Ryb2tlPSIjMTcyOTQwIiBzdHJva2Utd2lkdGg9IjUiLz4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iNiIgZmlsbD0iIzUwZGNjYSIgc3Ryb2tlPSIjMTcyOTQwIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTI0IDE1djE4TTE1IDI0aDE4IiBzdHJva2U9IiMxNzI5NDAiIHN0cm9rZS13aWR0aD0iNiIvPjwvc3ZnPgo=">
+  <style>
+:root{
+  --paper:#fbf9f1;--card:#fffefa;--ink:#16263b;--muted:#465469;--rule:#cbd3d4;--teal:#057968;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  --accent:#60e0ca;--light:#e0f8ef;--deep:#006854;
+  color:var(--ink);background:var(--paper);font-family:"Avenir Next",Avenir,system-ui,sans-serif;
+  font-weight:500;line-height:1.45;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background-image:radial-gradient(#1d47571b .95px,transparent 1px);background-size:16px 16px}
+h1,h2,h3,b,strong{font-weight:700;line-height:1.15}
+h1,h2,h3{letter-spacing:-.03em}
+h1{font-size:clamp(34px,4vw,48px)}
+h2{font-size:27px}
+h3{font-size:21px}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;cursor:pointer;background:none;font:inherit;padding:0}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #006cec;outline-offset:4px}
+main:focus{outline:none}
+::selection{background:#ffdb80;color:var(--ink)}
+.icon{vertical-align:middle;flex-shrink:0;pointer-events:none}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.skip:focus{position:absolute;top:12px;left:14px;background:white;padding:12px;z-index:5}
+.g0{--accent:#59e1c7;--light:#dff8f0;--deep:#006353;--sky:#91efdf}
+.g1{--accent:#ffca55;--light:#fff3d6;--deep:#844706;--sky:#ffda85}
+.g2{--accent:#baa5ff;--light:#f2edff;--deep:#51378f;--sky:#cbbbff}
+.c0{--piece:#6ce2cf}.c1{--piece:#ff937a}.c2{--piece:#bea7ff}.c3{--piece:#ffda66}.c4{--piece:#86caff}
+.wrap{width:min(1140px,91%);margin-inline:auto}
+.toolbar,.spread,nav,.title,.stars,.home-note,footer,.tools,.levels,.dialog-head,.playhead,.brief,.checkbar,.boardlabel,.edit,.counter,.line,.factory-head,.week,.trophy,.record-title,.record-links{display:flex;align-items:center}
+.toolbar,.spread,footer,.dialog-head,.playhead,.brief,.checkbar,.boardlabel,.record-title{justify-content:space-between;gap:12px}
+header{background:var(--card);border-bottom:2px solid var(--ink)}
+.toolbar{height:80px}
+.brand{display:block;line-height:0;margin-left:-4px}
+.brand img{width:161px;height:auto}
+nav{gap:22px}
+.btn,.quiet,.textbtn,.back,.mini,.levels a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;white-space:nowrap}
+.quiet{min-width:38px;min-height:42px;font-size:15px}
+.btn,.mini,.levels a{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:9px 16px;box-shadow:0 3px var(--ink);min-height:44px;transition:transform .14s,box-shadow .14s}
+.btn.dark{color:white;background:var(--ink);box-shadow:none;font-size:15px}
+.btn.major{background:var(--accent);font-size:17px;min-height:50px}
+.mini{min-height:38px;padding:6px 12px;font-size:14px;border-width:1.6px;box-shadow:0 2px var(--ink);border-radius:9px}
+.back,.textbtn{font-size:15px;min-height:38px}
+.textbtn{color:var(--deep)}
+.btn:active,.mini:enabled:active,.levels a:active{box-shadow:none;transform:translateY(3px)}
+@media (hover:hover){
+  .btn:hover,.mini:enabled:hover,.levels a:hover{transform:translateY(-2px);box-shadow:0 5px var(--ink)}
+  .btn.dark:hover{box-shadow:0 3px #56dfc6}
+  .quiet:hover,.textbtn:hover,.back:hover,footer a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+}
+main{flex:1}
+footer{padding:21px 0;border-top:1px solid #17294040;color:var(--muted);font-size:13px;font-weight:600}
+footer a{font-weight:700;color:var(--ink)}
+/* Three illustrated cartridges */
+.home{padding:clamp(28px,5.6vh,72px) 0 35px}
+.intro{text-align:center;margin-bottom:clamp(25px,4.6vh,56px)}
+.title{justify-content:center;gap:24px}
+.traces{width:min(12vw,135px);opacity:.9}
+.traces:last-child{transform:scaleX(-1)}
+.title h1{font-size:clamp(58px,6.6vw,89px);letter-spacing:-.024em;padding-inline:5px;line-height:1.07;font-weight:850}
+.title h1 span{position:relative;isolation:isolate}
+.title h1 span:after{content:"";position:absolute;inset:74% -1% 13% 1%;background:#ffcf55;transform:rotate(-2deg);z-index:-1;border-radius:45% 12%}
+.intro p{color:#37455a;margin:15px auto 0;font-size:clamp(17px,1.45vw,21px);letter-spacing:-.016em;font-weight:550}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+.game,.bench,.record,dialog{border:2px solid var(--ink);background:var(--card);box-shadow:4px 5px 0 var(--ink);border-radius:19px}
+.game{overflow:hidden;display:flex;flex-direction:column;position:relative;isolation:isolate;transition:transform .18s}
+.art,.miniart{position:relative;background-color:var(--sky);background-image:radial-gradient(#ffffff70 1px,transparent 1.3px);background-size:12px 12px}
+.art{border-bottom:2px solid var(--ink);overflow:hidden}
+.cover{width:100%;height:auto;display:block;pointer-events:none}
+.tag{position:absolute;top:14px;left:14px;line-height:1;padding:6px 9px;border-radius:7px;border:1.7px solid var(--ink);font:800 14px/1 var(--mono);background:var(--card);letter-spacing:.03em}
+.cardbody{padding:clamp(17px,1.8vw,26px);padding-bottom:26px;display:flex;flex:1;flex-direction:column}
+.cardbody h2{font-size:clamp(21px,2vw,28px);font-weight:800}
+.stars{gap:3px;flex-shrink:0}
+.stars svg[fill="none"]{color:#778393}
+.cardbody p{margin:9px 0 22px;color:var(--muted);font-size:16px;line-height:1.48}
+.cardbody a{margin-top:auto}
+.cardbody a:after{position:absolute;content:"";inset:0;z-index:1}
+.game .btn{transform:none}
+@media (hover:hover){
+  .game:hover{transform:translateY(-4px)}
+  .game:hover .hovering{animation:float 1.8s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-7px)}}
+}
+.home-note{justify-content:center;gap:10px;font-size:14px;color:var(--muted);margin-top:36px}
+.home-note b,.home-note svg{color:var(--ink)}
+.divide{width:1px;height:18px;background:#a5aeb2;margin:0 6px}
+/* The bench */
+.play,.notebook{max-width:1000px;margin:20px auto 42px}
+.playhead{margin-bottom:20px;align-items:flex-end}
+.levels{gap:9px;margin-bottom:4px}
+.levels a{min-width:47px;padding:6px 11px;gap:4px}
+.levels a[aria-current]{background:var(--accent)}
+.bench{padding:24px 26px}
+.brief{flex-wrap:wrap;gap:10px}
+.brief p{flex:1 0 100%;color:var(--muted);font-size:16px}
+.kicker{font:700 12px/1.4 var(--mono);color:var(--deep);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.tools,.edit{gap:9px}
+.columns{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);margin-top:20px;gap:28px}
+.panel{padding:20px;border:2px solid var(--ink);border-radius:14px;background:var(--light);background-image:radial-gradient(#274c6521 1px,transparent 1.1px);background-size:13px 13px;align-self:start}
+.boardlabel{margin-bottom:16px}
+.boardlabel b{display:flex;align-items:center;gap:7px}
+.boardlabel>span{font:700 12px var(--mono);text-transform:uppercase;color:var(--deep)}
+.readout{align-self:center}
+.readout p,dialog p,.why p,.notebook p,.rules{color:var(--muted);margin-top:10px}
+.readout p{font-size:15px}
+.fine,p.fine{font-size:13px;font-weight:600;color:var(--muted)}
+.checkbar{position:sticky;bottom:0;background:var(--card);padding:17px 0 5px;border-top:1px solid var(--rule);margin-top:20px;z-index:3}
+#feedback{font-size:15px;font-weight:650;max-width:610px}
+.miss,.over{color:#a83514}
+.good{color:#006955}
+.why{margin:22px 5px 0;font-size:15px}
+.why summary{font-weight:700;cursor:pointer}
+.why p{max-width:660px}
+#work button{scroll-margin-block:12px 115px}
+/* Adder Builder */
+.sockets{display:grid;gap:12px}
+.socket{display:grid;grid-template-columns:1fr 2.65fr 1fr;align-items:center;gap:13px}
+.pins{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.pins span,.output{position:relative;text-align:center;font-size:13px;font-weight:700}
+.pins span{min-width:30px;background:var(--ink);color:white;border-radius:5px;padding:2px 6px}
+.pins span:after,.output:before{content:"";position:absolute;top:50%;height:2px;width:13px;background:var(--ink)}
+.pins span:after{left:100%}.output:before{right:100%}
+.output{text-align:left;padding-left:6px}
+.choices{display:flex;gap:3px;padding:4px;border:2px solid var(--ink);border-radius:11px;background:var(--card);align-items:center}
+.choices button{flex:1;min-height:41px;font:700 14px var(--mono);border:1px solid transparent;border-radius:6px}
+.choices button[aria-pressed=true]{background:var(--accent);border-color:var(--ink)}
+.choices button:hover{border-color:var(--ink)}
+.fixed .choices{justify-content:center;min-height:36px;background:#ffffff90;font-size:13px}
+.legend{margin-top:15px;font-size:13px;color:#304456}
+.lamps{display:flex;gap:12px;margin:18px 0 14px;padding:17px 16px;background:var(--ink);border-radius:14px;justify-content:center}
+.lamps button{background:#2b405b;border:1px solid #63718b;border-radius:10px;color:#fff;width:80px;font:700 17px var(--mono);padding:12px 5px 8px}
+.lamp{display:block;width:39px;height:39px;background:#536680;border-radius:50%;margin:0 auto 8px;border:3px solid #0b1e34;box-shadow:inset 0 -5px #0002;position:relative}
+.lamp:before{content:"";width:9px;height:6px;position:absolute;top:5px;left:6px;transform:rotate(-32deg);background:#fffb;border-radius:50%}
+[aria-pressed=true] .lamp{background:#ffdc54;box-shadow:0 0 19px #ffd94c75,inset 0 -5px #fea52a}
+.lamps [aria-pressed=true]{border-color:#ffdf61;color:#ffdf61}
+#report{min-height:38px;display:flex;align-items:center}
+/* Fit the Tile */
+.floor{padding:14px 16px 17px}
+#tray{display:flex;gap:6px;justify-content:center}
+#tray button{flex:1;min-width:0;max-width:104px;border:1.5px solid var(--ink);border-radius:10px;padding:7px 0 5px;background:var(--card);position:relative;font-size:13px;font-weight:700;touch-action:none;user-select:none;cursor:grab}
+#tray button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 4px var(--ink);background:var(--piece)}
+#tray button i{position:absolute;right:3px;top:0;font-style:normal}
+.glyph{display:block;width:78%;height:38px;margin:auto auto 3px;pointer-events:none}
+.floorarea{position:relative;width:min(calc(100% - 68px),calc(var(--w)*64px));margin:20px auto 14px}
+#grid,.tileprint{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));gap:3px}
+#grid{border-radius:12px;background:#243851;border:3px solid var(--ink);padding:4px;box-shadow:0 4px var(--ink)}
+#grid button,.tileprint span{aspect-ratio:1;display:grid;place-items:center;font:750 15px var(--mono);position:relative;border-radius:5px}
+#grid button{background:#fffcf0;color:var(--ink);min-width:0}
+#grid button:empty:after{content:"";width:5px;height:5px;border-radius:50%;background:#babcbe}
+#grid .hole{background:repeating-linear-gradient(-45deg,#b1bac8 0 6px,#727f92 6px 12px)}
+#grid .part{background:var(--piece);box-shadow:inset 0 -4px #0002}
+#grid .anchor:before{content:"";position:absolute;left:10%;top:10%;width:7px;height:7px;background:var(--ink);border-radius:50%}
+#grid .selected{outline:2px solid white;outline-offset:-4px}
+#grid .ghost{background:#6ee1c8}
+#grid .invalid{background:#ff9e91}
+#grid button:focus-visible{outline:3px solid #075dee;outline-offset:-3px}
+.pad{position:absolute;top:calc((var(--y) + .5) * 100% / var(--h));margin-top:-10px;font:700 11px/20px var(--mono);background:var(--ink);color:#ffdf79;padding:0 6px;border-radius:4px}
+.pad.in{right:99%}.pad.out{left:99%}
+.edit{justify-content:center;margin-top:18px}
+#count{font:800 18px var(--mono)}
+.meters{margin:12px 0}
+.meters button,.subtotal,.pick{display:flex;align-items:center;justify-content:space-between}
+.meters button{font-size:14px;border-bottom:1px solid #14284018;padding:5px 8px;font-weight:600;width:100%}
+.meters button:disabled{opacity:1}
+.meters .highlight{background:var(--light);color:var(--deep)}
+.meters b{font:700 14px var(--mono)}
+.meters button:enabled span{text-decoration:underline dotted;text-underline-offset:3px}
+.meters button[aria-pressed=true]{background:var(--ink);color:var(--accent);border-radius:5px}
+.ruler{position:absolute;inset:5.5px;pointer-events:none}
+#wire{width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-linejoin:round;stroke-width:.105;stroke-linecap:round}
+#wire polyline+polyline{stroke:white;stroke-width:.046}
+#wire circle{fill:#ffcd3a;stroke-width:.048}
+/* Chip Tycoon */
+.factory-head{gap:15px}
+.miniart{width:110px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1.6px solid var(--ink)}
+.balance{display:flex;border:1.7px solid var(--ink);border-radius:10px;margin:14px 0 18px;padding:9px 0;text-align:center;background:var(--card);font-size:13px;font-weight:600}
+.balance div{flex:1}
+.balance div+div{border-left:1px solid var(--rule)}
+.balance b{display:block;font:700 22px var(--mono);margin-top:3px}
+.pick{font-size:15px;font-weight:700}
+.pick span{font-weight:600;font-size:13px;color:var(--muted)}
+.line{gap:12px;margin:9px 0;background:var(--card);padding:10px 12px;border-radius:10px;border:1.6px solid var(--ink)}
+.line small,.week small{display:block;color:var(--muted);font-size:13px}
+.wafer{width:36px;height:36px;transform:rotate(-15deg);background:linear-gradient(#24345270 1px,transparent 1px),linear-gradient(90deg,#24345270 1px,transparent 1px),linear-gradient(45deg,#7e85ee,#ffd4bd,#93e2ff);background-size:7px 7px,7px 7px,auto;border:2px solid var(--ink);border-radius:50%}
+.wafer.wb{filter:hue-rotate(80deg)}
+.counter{margin-left:auto;gap:4px}
+.counter button{background:var(--accent);border:1.5px solid;border-radius:8px;width:39px;height:40px}
+.counter b{font:700 18px var(--mono);width:28px;text-align:center}
+.subtotal{margin-top:14px;font-weight:700;font-size:15px}
+.conveyor{background:repeating-linear-gradient(90deg,#7b89a4 0 4px,#c4cfe2 4px 7px,#253850 7px 10px);height:12px;border:2px solid var(--ink);border-radius:12px;margin-top:10px}
+#schedule{margin:12px 0}
+.week{gap:12px;border-bottom:1px solid var(--rule);padding:8px;font-size:14px}
+.week>b{flex-shrink:0;width:46px;font:700 14px var(--mono)}
+.current{background:var(--light);border-radius:8px;border:1.5px solid var(--ink)}
+.forecast>.spread:last-child{margin-top:9px}
+/* Project records and help */
+dialog{color:var(--ink);width:min(505px,92vw);max-height:88dvh;padding:24px;overflow:auto}
+dialog::backdrop{background:#12223985;backdrop-filter:blur(3px)}
+.dialog-head{margin-bottom:12px}
+.dialog-head h2{font-size:24px}
+.rules{padding-left:23px}
+.rules li+li{margin-top:8px}
+.tour a,.strip,.trophy{display:flex;align-items:center;gap:12px;background:var(--light);padding:12px;border-radius:12px;font-size:14px;margin-top:10px}
+.tour b,.trophy b,.trophy span{display:block;margin-bottom:4px}
+.tour .miniart{width:83px}
+.trophy b{font-size:18px}
+.ends{display:grid;gap:12px;margin-top:18px}
+.ends .btn{white-space:normal;text-align:center}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin-top:14px}
+td,th{padding:6px 3px;border-bottom:1px solid var(--rule)}
+tr.wrong{background:#ffe3dc;color:#932c08}
+.record{padding:20px;margin:20px 0}
+.record-title{margin-bottom:16px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stages>div{padding:16px;background:var(--light);border-radius:10px;display:flex;flex-direction:column;font-size:14px}
+.stages b{margin-top:5px;font-size:16px}
+.record-links{margin-top:auto;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
+.record-links .textbtn{font-size:14px}
+.tileprint{margin:10px 0 6px;gap:1px;width:115px}
+.tileprint span{background:var(--piece,#ffffffb0);font-size:11px;border-radius:4px}
+.stages small{margin-bottom:5px}
+@media(max-width:1000px){
+  .wrap{width:93%}
+  .cardbody{padding:15px 15px 20px}
+  .cardbody h2{font-size:clamp(19px,2.28vw,24px)}
+  .stars{gap:1px}
+  .stars svg{width:16px}
+  .cardbody p{font-size:15px}
+  .columns{gap:18px}
+  .bench{padding:18px}
+  .panel{padding:14px}
+  .line{gap:8px;padding:10px 8px}
+  .socket{gap:9px;grid-template-columns:1fr 2.75fr 1fr}
+  .pins span:after,.output:before{width:9px}
+  .choices button{font-size:13px}
+  .pins span,.output{font-size:12px}
+}
+@media(max-width:810px){
+  .columns{grid-template-columns:1fr}
+  .wrap{width:92%}
+  .bench{max-width:610px;margin:auto}
+  .play{max-width:610px}
+  .readout{padding:0 3px}
+  .logic .readout{display:grid;grid-template-columns:1fr auto;column-gap:14px}
+  .logic .readout p,.logic .readout h3,.logic .readout .kicker,#report{grid-column:1}
+  .lamps{margin:0;grid-column:2;grid-row:1/5;height:max-content;align-self:center;padding:10px;gap:6px}
+  .lamps button{width:48px}
+  .meters{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+  .checkbar{padding-bottom:max(10px,env(safe-area-inset-bottom));margin-top:13px;padding-top:12px}
+  #feedback{font-size:14px}
+  .checkbar .btn{font-size:15px;padding-inline:12px}
+  .playhead h1{font-size:34px}
+  .cardbody .spread{flex-wrap:wrap;gap:4px}
+  .cardbody h2{width:100%;font-size:22px}
+  .stages{grid-template-columns:1fr}
+  .stages>div{padding:12px}
+  .record-links{margin-top:8px}
+  .levels a{min-width:44px;padding-inline:7px}
+  .title{gap:12px}
+  .intro p{max-width:90%}
+}
+@media(max-width:700px){
+  .toolbar{height:65px}
+  .brand img{width:131px}
+  nav{gap:8px}
+  nav .quiet span{display:none}
+  .btn.dark{font-size:13px;gap:6px;min-height:39px;padding:7px 10px}
+  .btn.dark svg{width:17px}
+  .title h1{font-size:clamp(33px,10.2vw,57px)}
+  .traces{width:11%;flex-shrink:0}
+  .title{gap:8px}
+  .home{padding:30px 0 24px}
+  .intro{margin-bottom:23px}
+  .intro p{font-size:16px;max-width:345px;margin-top:11px}
+  .cards{grid-template-columns:1fr;max-width:435px;margin:auto;gap:24px}
+  .cardbody{padding:18px 20px 21px}
+  .cardbody h2{width:auto;font-size:25px}
+  .cardbody p{margin:8px 0 16px}
+  .stars svg{width:20px}
+  .home-note{flex-wrap:wrap;gap:6px;font-size:13px;max-width:290px;margin:28px auto 0;text-align:center}
+  .divide{width:100%;height:0}
+  footer{font-size:12px;flex-wrap:wrap;gap:8px}
+  .notebook h1{font-size:31px}
+  .notebook .spread{flex-wrap:wrap}
+  .notebook h2{font-size:21px}
+}
+@media(max-width:540px){
+  .play,.notebook{margin:8px auto 25px}
+  .playhead{margin:0 0 12px;gap:5px}
+  .playhead h1{font-size:clamp(22px,6.5vw,32px)}
+  .levels{gap:6px}
+  .levels a{min-width:39px;min-height:39px;padding:5px;gap:2px;font-size:14px}
+  .levels a svg{width:14px}
+  .bench,.record,dialog{border-radius:15px;box-shadow:3px 4px var(--ink);padding:13px 11px}
+  .bench{padding-bottom:5px}
+  .brief{gap:7px}
+  .brief h2{font-size:20px}
+  .brief p,.readout p{font-size:14px;line-height:1.4}
+  .tools,.edit{gap:6px}
+  .tools .mini,.edit .mini,.forecast .mini{font-size:13px;padding:6px 9px;gap:4px}
+  .kicker{font-size:11px}
+  .columns{margin-top:12px;gap:13px}
+  .panel{padding:11px 8px}
+  .boardlabel{font-size:14px;margin-bottom:10px}
+  .sockets{gap:7px}
+  .socket{gap:5px;grid-template-columns:58px minmax(0,1fr) 55px}
+  .pins span:after,.output:before{width:5px}
+  .pins span,.output{font-size:11px;padding:2px 3px}
+  .choices{padding:2px;gap:1px;border-radius:8px}
+  .choices button{font:700 12px "Avenir Next",system-ui,sans-serif;min-height:37px}
+  .legend{margin-top:10px;font-size:12px;gap:3px 7px}
+  .logic .readout{column-gap:9px}
+  .readout h3{font-size:18px}
+  .readout p{margin-top:6px}
+  .lamps{gap:4px;padding:5px;border-radius:10px}
+  .lamps button{width:41px;font-size:14px;padding:8px 3px 5px}
+  .lamp{width:29px;height:29px;margin-bottom:5px}
+  .fine,p.fine{font-size:12px}
+  #report{grid-column:1/-1;min-height:24px;margin-top:4px}
+  .checkbar{gap:8px;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+  .checkbar .btn{font-size:14px;padding:8px 11px;min-height:44px;gap:4px}
+  #feedback{font-size:13px;line-height:1.35}
+  .edit{margin-top:14px}
+  #tray{gap:4px}
+  #tray button{font-size:11px}
+  #tray button i{font-size:10px;right:1px}
+  .glyph{height:31px}
+  .floorarea{width:min(calc(100% - 56px),calc(var(--w)*58px));margin:15px auto 10px}
+  #grid{gap:2px;padding:2px}
+  #grid button{font-size:13px}
+  .pad{padding:0 4px;font-size:10px}
+  .meters button{font-size:12px;padding:5px;min-height:34px}
+  .ruler{inset:4px}
+  .meters{margin:6px 0}
+  .miniart{width:86px}
+  .factory-head{gap:10px}
+  .balance{padding:6px;margin:10px 0 12px;font-size:12px}
+  .balance b{font-size:19px}
+  .line{gap:6px;padding:6px;margin:6px 0;font-size:14px}
+  .line small,.week small,.pick span{font-size:12px}
+  .wafer{width:25px;height:25px;flex-shrink:0}
+  .counter{gap:1px}
+  .counter b{width:22px;font-size:16px}
+  .counter button{width:36px;height:39px}
+  .pick,.subtotal{font-size:13px}
+  .subtotal{margin-top:9px}
+  .week{gap:4px;font-size:13px;padding:6px}
+  .tour a{gap:7px;padding:7px;font-size:13px}
+  .tour .miniart{width:66px}
+  .dialog-head h2{font-size:21px}
+  dialog{font-size:15px}
+}
+@media(max-width:380px){
+  .brand img{width:111px}
+  .btn.dark{padding-inline:8px}
+  nav{gap:3px}
+  .checkbar .btn svg,.tools .mini svg,.wafer{display:none}
+  .cardbody h2{font-size:22px}
+  .stars svg{width:17px}
+  .socket{grid-template-columns:47px minmax(0,1fr) 46px}
+  .choices button,.output,.pins span{font-size:10px}
+  .meters button{font-size:11px;gap:3px;padding:5px 3px}
+  table{font-size:12px}
+  .logic .readout{display:block}
+  .lamps{margin-top:8px;gap:10px}
+  .lamps button{width:58px}
+  .tools .mini,.edit .mini{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{
+  body{display:block;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,footer,.record-links,.notebook .back,#print{display:none}
+  .notebook{margin:0;width:100%}
+  .notebook h1{font-size:26px}
+  .notebook h2{font-size:18px}
+  .record{break-inside:avoid;box-shadow:none;margin:9px 0;padding:9px}
+  .record-title{margin-bottom:5px}
+  .stages{grid-template-columns:repeat(3,1fr)}
+  .stages>div{font-size:11px;padding:8px}
+  .stages b{font-size:13px}
+  .tileprint{width:85px}
+  .notebook p,.stages p{margin-top:4px;font-size:11px}
+}
+div.legend{display:flex;flex-wrap:wrap;gap:3px 12px}
+.boardlabel b,.trophy b{letter-spacing:-.015em}
+.choices button:disabled,#grid button:disabled,#tray button:disabled,.lamps button:disabled{opacity:1}
+.demo-actions,.dout,.din,.trace-chip{display:flex;gap:12px;align-items:center;justify-content:center}
+.demo-actions{justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:6px}
+.demo{margin:16px 0;background-color:#163f48;background-image:radial-gradient(#b6f5dc36 1px,transparent 1px);background-size:11px 11px;border:2px solid var(--ink);color:white;text-align:center;border-radius:14px;padding:15px 10px;box-shadow:inset 0 -5px #132738;font:700 16px var(--mono)}
+.dout{gap:34px}
+.lit .lamp{background:#ffda4d;box-shadow:0 0 20px #ffc72895,inset 0 -5px #ffac28}
+.trace-chip{margin:14px 0 18px;text-transform:uppercase}
+.trace-chip span{background:var(--ink);border:2px solid #679599;box-shadow:0 3px #0a1b2c;border-radius:6px;padding:9px;color:#b2ecdf}
+.trace-chip:before,.trace-chip:after{content:"";width:16%;background:#91ccad;height:2px;box-shadow:0 7px #91ccad,0 -7px #91ccad}
+.din button{display:grid;justify-items:center;gap:6px;padding:6px;min-width:48px}
+.din button span{background:#112832;border-radius:6px;border:1px solid #86b2b2;padding:3px;width:31px;height:52px;display:flex;align-items:end}
+.din button span:before{content:"";background:#f4f6ea;border-radius:3px;width:100%;height:24px;box-shadow:inset 0 -4px #0002;transition:transform .12s}
+.din button[aria-pressed=true] span:before{background:var(--accent);transform:translateY(-20px)}
+.din button[aria-pressed=true] b{color:var(--accent)}
+#equation{display:block;text-align:center;font:700 22px var(--mono)}
+.trophy svg{animation:earn .46s ease-out}
+@keyframes earn{0%{transform:rotate(-30deg) scale(.45)}65%{transform:rotate(10deg) scale(1.15)}}
+@media(max-width:1000px) and (min-width:701px){.tag{inset:7px auto auto 7px;font-size:11px;padding:5px 7px}}
+@media(max-width:380px){.tag{top:9px;left:9px}.demo-actions button{font-size:13px}.demo-actions .mini{padding-inline:7px}.din{gap:5px}.cardbody h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.conveyor,.trophy svg{animation:none}}
+
+</style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap toolbar">
+      <a href="#home" class="brand" aria-label="First Silicon home by Whynomial"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjM0NiIgaGVpZ2h0PSI1ODYiIHZpZXdCb3g9Ii0zMiAtNzIgMTE3MyAyOTMiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjIj4KPHRpdGxlIGlkPSJ0aXRsZSI+V2h5bm9taWFsPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPlRoZSBhcnRpY3VsYXRlZCBXIGhvbGRzIGEgdGVhbCBuZXVyYWwgbmV0d29yay4gTmF2eSBsZXR0ZXJzIGNvbXBsZXRlIHRoZSBXaHlub21pYWwgd29yZG1hcmssIHdpdGggYSBtYXRjaGluZyB0ZWFsIGRvdCBvdmVyIHRoZSBpLjwvZGVzYz4KPGcgaWQ9InN5bWJvbCIgZmlsbD0iIzBCMjAzRCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtMzkuNjUpIHNjYWxlKDAuMjMzMzk3KSB0cmFuc2xhdGUoLTk5IC0xMzcpIj4KICA8ZyBpZD0ibmV0d29yayIgZmlsbD0iIzAwQUQ5QiI+CiAgICA8cGF0aCBkPSJNMzM2IDI3OEw2MjYgMTczIDkxNiAyNzggNjI2IDMwNyAzMzYgMjc4IDYyNiA0NDAgOTE2IDI3OE0zMzYgNDE3TDYyNiAxNzMgOTE2IDQxNyA2MjYgMzA3IDMzNiA0MTcgNjI2IDQ0MCA5MTYgNDE3IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEFEOUIiIHN0cm9rZS13aWR0aD0iMTAiLz4KICAgIDxjaXJjbGUgY3g9IjMzNiIgY3k9IjI3OCIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjMzNiIgY3k9IjQxNyIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjYyNiIgY3k9IjE3MyIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjYyNiIgY3k9IjMwNyIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjYyNiIgY3k9IjQ0MCIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjkxNiIgY3k9IjI3OCIgcj0iMzYiLz4KICAgIDxjaXJjbGUgY3g9IjkxNiIgY3k9IjQxNyIgcj0iMzYiLz4KICA8L2c+CiAgPGcgaWQ9InJvYm90aWMtdyIgZmlsbD0iIzBCMjAzRCI+CiAgICA8ZGVmcz4KICAgICAgPGcgaWQ9ImJlYXJpbmciPgogICAgICAgIDxjaXJjbGUgcj0iODgiLz4KICAgICAgICA8Y2lyY2xlIHI9IjY1IiBmaWxsPSIjMDBBRDlCIi8+CiAgICAgICAgPGNpcmNsZSByPSI1NCIvPgogICAgICAgIDxjaXJjbGUgcj0iNDEiIGZpbGw9IiMwMEFEOUIiLz4KICAgICAgICA8cGF0aCBkPSJNMC0yMkwxOS0xMVYxMUwwIDIyLTE5IDExVi0xMVoiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0iaGluZ2UiPgogICAgICAgIDxjaXJjbGUgcj0iMTIiIGZpbGw9IiMwMEFEOUIiLz4KICAgICAgICA8Y2lyY2xlIHI9IjQuMiIvPgogICAgICA8L2c+CiAgICA8L2RlZnM+CiAgICA8ZyBpZD0iYXJtIj4KICAgICAgPGcgaWQ9ImlubmVyLWxpbmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyNiA1NzIpIHJvdGF0ZSgzOC41MTY5MykiPgogICAgICAgIDxwYXRoIGQ9Ik0tNTkgOUg1OUw2NiAzMTcgNTcgMzc2SC01N0wtNjYgMzE3WiIvPgogICAgICAgIDxnIGZpbGw9IiMwMEFEOUIiPgogICAgICAgICAgPHBhdGggZD0iTS0yMiAxMTFIMjJMMzUgMTI1VjI0N0wyNSAyNThILTI1TC0zNSAyNDdWMTI1WiIvPgogICAgICAgICAgPHBhdGggZD0iTS0yOSAyNjZIMjlMNTYgMjkwVjM0MUgtNTZWMjkwWiIvPgogICAgICAgIDwvZz4KICAgICAgICA8cmVjdCB4PSItMTIiIHk9IjEzMyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEwNSIgcng9IjEyIi8+CiAgICAgIDwvZz4KICAgICAgPGcgaWQ9Im91dGVyLWxpbmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MiA0MTIpIHJvdGF0ZSgtMjUuODUzOTcpIj4KICAgICAgICA8cGF0aCBkPSJNLTU4IDBINThMNjYgNzggNjUgOTEgNzUgNDIwVjQ2NUw1NyA1MDVILTU3TC03NSA0NjVWNDIwTC02NSA5MS02NiA3OFoiLz4KICAgICAgICA8ZyBmaWxsPSIjMDBBRDlCIj4KICAgICAgICAgIDxwYXRoIGQ9Ik0tNTcgMzBINTdWNzhMMzEgMTAxSC0zMUwtNTcgNzhaIi8+CiAgICAgICAgICA8cGF0aCBkPSJNLTIzIDEwOUgyM0wzNSAxMjdWMzY4TDI0IDM4MEgtMjRMLTM1IDM2OFYxMjdaIi8+CiAgICAgICAgICA8cGF0aCBkPSJNLTI3IDM4OEgyN0w2NiA0MTdWNDU5SC02NlY0MTdaIi8+CiAgICAgICAgPC9nPgogICAgICAgIDxyZWN0IHg9Ii0xMiIgeT0iMTM1IiB3aWR0aD0iMjQiIGhlaWdodD0iMjE5IiByeD0iMTIiLz4KICAgICAgPC9nPgogICAgICA8ZyBpZD0iZ3JpcHBlciI+CiAgICAgICAgPHBhdGggZD0iTTE1NCAyNTFIMTk4VjMwNEgyMDZWMzI2SDIwMVY0MDBIMTUxVjMyNkgxNDZWMzA0SDE1NFoiLz4KICAgICAgICA8cGF0aCBmaWxsPSIjMDBBRDlCIiBkPSJNMTY3IDI3M0gxODVWMzA0SDE2N1pNMTUxIDMxMEgyMDFWMzIwSDE1MVpNMTU4IDMyNkgxOTRWMzY2SDE1OFoiLz4KICAgICAgICA8cGF0aCBkPSJNMTUwIDI1NUwxNzMgMjE4IDI0NiAxODggMzE0IDIxNSAzMDcgMjQ5IDI0NyAyMzkgMjA1IDI2NUEyOCAyOCAwIDAgMSAxNTAgMjU1WiIvPgogICAgICAgIDxwYXRoIGZpbGw9IiMwMEFEOUIiIGQ9Ik0xNzEgMjM3TDE3OSAyMjQgMjQ1IDE5NiAyNDcgMjAxIDE5OSAyMzlRMTg0IDIzMyAxNzEgMjM3WiIvPgogICAgICAgIDxwYXRoIGQ9Ik0xODEgMzU4TDI0MyAzMTYgMzAxIDMxMCAzMDkgMzQxIDI2MCAzNTggMjI1IDM5NFoiLz4KICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoaW5nZSIgeD0iMTc5IiB5PSIyNTgiLz4KICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoaW5nZSIgeD0iMjU4IiB5PSIyMTciLz4KICAgICAgICA8dXNlIHhsaW5rOmhyZWY9IiNoaW5nZSIgeD0iMjU2IiB5PSIzMzgiLz4KICAgICAgICA8ZyBmaWxsPSIjMDBBRDlCIiBzdHJva2U9IiMwQjIwM0QiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgICAgICAgIDxwYXRoIGQ9Ik0zMDUgMjEzTDMzMCAyMjMgMzI2IDI0NiAzMDAgMjQ4WiIvPgogICAgICAgICAgPHBhdGggZD0iTTI5NiAzMDlMMzE5IDMxMCAzMjggMzMyIDMwNCAzNDJaIi8+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2JlYXJpbmciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3MiA0MTIpIHNjYWxlKC44MykiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjYmVhcmluZyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzkyIDg2NikiLz4KICAgIDwvZz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2FybSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI1MiAwKSBzY2FsZSgtMSAxKSIvPgogICAgPHBhdGggaWQ9ImNvbGxhciIgZmlsbD0iIzAwQUQ5QiIgZD0iTTU1OCA1NzJMNTM0IDYwNCA1MzggNjM1IDU4NSA2NzIgNjA4IDY3MSA2MjYgNjQ0WiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjY29sbGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjUyIDApIHNjYWxlKC0xIDEpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNiZWFyaW5nIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjYgNTcyKSBzY2FsZSguOTMpIi8+CiAgPC9nPgoKPC9nPgo8ZyBmaWxsPSIjMEIyMDNEIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTQgMTUwKSBza2V3WCgwKSBzY2FsZSgxIDEpIHRyYW5zbGF0ZSgtMjIxIC0xNTApIj4KPGcgZmlsbD0iIzBCMjAzRCI+CjxwYXRoIGlkPSJoIiBkPSJNMjIzIDBIMjU0UTI1NiAwIDI1NiAyVjUzQzI2MyA0MyAyNzMgMzcgMjg3IDM3QzMxMCAzNyAzMjIgNTQgMzIyIDc5VjE0OFEzMjIgMTUwIDMyMCAxNTBIMjg5UTI4NyAxNTAgMjg3IDE0OFY4N0MyODcgNzUgMjgyIDY5IDI3MiA2OUMyNjIgNjkgMjU2IDc2IDI1NiA4OFYxNDhRMjU2IDE1MCAyNTQgMTUwSDIyM1EyMjEgMTUwIDIyMSAxNDhWMlEyMjEgMCAyMjMgMFoiLz4KPHBhdGggaWQ9InkiIGQ9Ik0zMzEgNDBIMzY2UTM2OCA0MCAzNjkgNDJMMzg4IDk4IDQwOSA0MlE0MTAgNDAgNDEyIDQwSDQ0NVE0NDggNDAgNDQ3IDQzTDM4NCAxODdRMzgzIDE4OSAzODAgMTg5SDM0NlEzNDMgMTg5IDM0NSAxODZMMzY5IDEzOCAzMjkgNDNRMzI4IDQwIDMzMSA0MFoiLz4KPC9nPgo8ZyBmaWxsPSIjMEIyMDNEIj4KPHBhdGggaWQ9Im4iIGQ9Ik00NTYgNDBINDg2UTQ4OCA0MCA0ODggNDJWNTRDNDk1IDQzIDUwNiAzNyA1MjAgMzdDNTQzIDM3IDU1NSA1NCA1NTUgNzlWMTQ4UTU1NSAxNTAgNTUzIDE1MEg1MjJRNTIwIDE1MCA1MjAgMTQ4Vjg3QzUyMCA3NSA1MTUgNjkgNTA1IDY5QzQ5NSA2OSA0ODkgNzYgNDg5IDg4VjE0OFE0ODkgMTUwIDQ4NyAxNTBINDU2UTQ1NCAxNTAgNDU0IDE0OFY0MlE0NTQgNDAgNDU2IDQwWiIvPgo8cGF0aCBpZD0ibyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNjIxIDM3QTU2IDU4IDAgMSAwIDYyMSAxNTNBNTYgNTggMCAxIDAgNjIxIDM3Wk02MjEgNzBBMjIgMjUgMCAxIDAgNjIxIDEyMEEyMiAyNSAwIDEgMCA2MjEgNzBaIi8+CjxwYXRoIGlkPSJtIiBkPSJNNjkxIDQwSDcyMVE3MjMgNDAgNzIzIDQyVjUzQzczMCA0MyA3NDAgMzcgNzUzIDM3Qzc2OCAzNyA3NzcgNDQgNzgyIDU0Qzc5MCA0MyA4MDAgMzcgODE1IDM3QzgzOCAzNyA4NTAgNTQgODUwIDc5VjE0OFE4NTAgMTUwIDg0OCAxNTBIODE3UTgxNSAxNTAgODE1IDE0OFY4N0M4MTUgNzUgODEwIDY5IDgwMSA2OUM3OTIgNjkgNzg3IDc2IDc4NyA4OFYxNDhRNzg3IDE1MCA3ODUgMTUwSDc1NFE3NTIgMTUwIDc1MiAxNDhWODdDNzUyIDc1IDc0NyA2OSA3MzggNjlDNzI5IDY5IDcyNCA3NiA3MjQgODhWMTQ4UTcyNCAxNTAgNzIyIDE1MEg2OTFRNjg5IDE1MCA2ODkgMTQ4VjQyUTY4OSA0MCA2OTEgNDBaIi8+CjxyZWN0IGlkPSJpIiB4PSI4NjYiIHk9IjQ0IiB3aWR0aD0iMzUiIGhlaWdodD0iMTA2IiByeD0iMiIvPgo8ZyBpZD0iaS1kb3QiPjxjaXJjbGUgY3g9Ijg4My41IiBjeT0iMTMiIHI9IjIyLjQiIGZpbGw9IiMwMEFEOUIiLz48cGF0aCBkPSJNODgzLjUgMS41TDg5My40NSA3LjI1VjE4Ljc1TDg4My41IDI0LjVMODczLjU1IDE4Ljc1VjcuMjVaIiBmaWxsPSIjMEIyMDNEIi8+PC9nPgo8cGF0aCBpZD0iYSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTkxIDQwSDEwMjJRMTAyNCA0MCAxMDI0IDQyVjE0OFExMDI0IDE1MCAxMDIyIDE1MEg5OTFROTg5IDE1MCA5ODkgMTQ4VjEzOFE5ODAgMTUzIDk2MCAxNTNDOTMzIDE1MyA5MTMgMTI4IDkxMyA5NUM5MTMgNjIgOTMzIDM3IDk2MCAzN1E5ODAgMzcgOTg5IDUyVjQyUTk4OSA0MCA5OTEgNDBaTTk2OSA3MEEyMiAyNSAwIDEgMCA5NjkgMTIwQTIyIDI1IDAgMSAwIDk2OSA3MFoiLz4KPHJlY3QgaWQ9ImwiIHg9IjEwNDAiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNTAiIHJ4PSIyIi8+CjwvZz4KCjwvZz4KPC9zdmc+Cg==" width="160" height="40" alt="Whynomial"></a>
+      <nav aria-label="Lab tools">
+        <button id="sound" class="quiet" aria-label="Sound"></button>
+        <button id="guide" class="quiet" aria-label="How to play"></button>
+        <a class="btn dark" href="#chips" id="journal"></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>Turn on JavaScript to play First Silicon.</noscript>
+  </main>
+  <footer class="wrap">
+    <span>First Silicon by Whynomial</span>
+    <a href="https://whynomial.github.io/CleverChips/" target="_blank" rel="noopener">Explore CleverChips ↗</a>
+  </footer>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+  <div class="sr" id="announce" role="status"></div>
+<script>
+// The game rules are independent of the DOM. A completed run can be replayed
+// against the same rules when opening the chip notebook.
+(function (root) {
+  'use strict';
+
+  const chips = ['Half adder','Full adder','Two-bit adder'];
+  const nick = ['Pip','Duo','Nova'];
+  const gates = {
+    OR: {sign:'|',run:(a,b)=>a|b,rule:'At least one input is on.'},
+    XOR:{sign:'^',run:(a,b)=>a^b,rule:'Exactly one input is on.'},
+    AND:{sign:'&',run:(a,b)=>a&b,rule:'Both inputs are on.'}
+  };
+  const logic = [
+    {
+      description:'Add two bits. Pick one gate for the ones light and one for the twos light. Together the lights show the total.',
+      task:'Light up the total for 1 + 1', prediction:2,
+      rows:[
+        ['A, B','Ones','OR AND XOR'],
+        ['A, B','Twos','AND XOR OR']
+      ],
+      hint:'For a total of 1, light just the ones. For 2, light just the twos. Which input pairs give each total?',
+      lesson:'XOR gives the ones bit. AND carries a pair of ones into the twos place.'
+    },
+    {
+      description:'Add a third bit, C. The first pair is wired. Combine its ones bit P with C, then collect the two possible carries.',
+      task:'Light up the total for 1 + 1 + 1', prediction:3,
+      rows:[
+        ['A, B','P','XOR'], ['A, B','Carry 1','AND'],
+        ['P, C','Ones','XOR OR AND'], ['P, C','Carry 2','OR AND XOR'],
+        ['Carry 1, Carry 2','Twos','AND OR XOR']
+      ],
+      hint:'P and C form another half adder. Either carry should light the twos place. Can both carries ever happen together?',
+      lesson:'The first pair can carry, or its leftover bit can pair with C. Those events never coincide, so OR and XOR both work here.'
+    },
+    {
+      description:'Add two numbers from 0 to 3. Read A₀ and B₀ as ones, A₁ and B₁ as twos. Connect the two columns, then wire the result lights.',
+      task:'Light up the total for 3 + 1', prediction:4,
+      rows:[
+        ['A₀ plus','Low column','B₁ B₀ Zero'], ['A₁ plus','High column','B₀ Zero B₁'],
+        ['High carry-in','High column','Zero Link A₀'],
+        ['Ones light','Weight 1','High Overflow Low'], ['Twos light','Weight 2','Low High Overflow'],
+        ['Fours light','Weight 4','Overflow Low High']
+      ],
+      hint:'Pair bits of equal weight. Link is the carry from the low column. Overflow is the carry that leaves the high column.',
+      lesson:'A carry from the ones enters the twos. A carry from the twos is worth four. This is a ripple-carry adder.'
+    }
+  ];
+
+  function input(level,i) {
+    if(level===2) return [i>>2, i&3];
+    return level===1 ? [i>>2,(i>>1)&1,i&1] : [i>>1,i&1];
+  }
+  const testCount = l=>4<<l;
+  const initialGates = l=>logic[l].rows.map(r=>r[2].includes(' ')?'':r[2]);
+  const wired = (l,parts)=>Array.isArray(parts) && logic[l].rows.length===parts.length &&
+    logic[l].rows.every((r,i)=>r[2].split(' ').includes(parts[i]));
+  function evaluate(level,parts,[a,b,c]) {
+    const gate=(i,x,y)=>gates[parts[i]].run(x,y);
+    if(!level) return gate(0,a,b)+2*gate(1,a,b);
+    if(level===1){
+      const p=gate(0,a,b), c1=gate(1,a,b), c2=gate(3,p,c);
+      return gate(2,p,c)+2*gate(4,c1,c2);
+    }
+    const src={'A₀':a&1,'B₀':b&1,'B₁':b>>1,Zero:0};
+    const low=(a&1)+src[parts[0]];
+    src.Link=low>>1;
+    const high=(a>>1)+src[parts[1]]+src[parts[2]];
+    const lights={Low:low&1,High:high&1,Overflow:high>>1};
+    return lights[parts[3]]+2*lights[parts[4]]+4*lights[parts[5]];
+  }
+  function vectors(l,parts) {
+    if(!wired(l,parts)) throw Error('Incomplete circuit');
+    return Array.from({length:testCount(l)},(_,i)=>{
+      const ins=input(l,i);
+      return {ins,goal:ins.reduce((x,y)=>x+y),out:evaluate(l,parts,ins)};
+    });
+  }
+
+  // Emit synthesizable combinational logic, plus an optional exhaustive testbench.
+  // Explicitly widen the two columns so a carry can never be truncated.
+  function verilog(l,parts) {
+    const cases=vectors(l,parts);
+    if(cases.some(c=>c.out!==c.goal))throw Error('Verify the adder first');
+    const name='fs_'+nick[l].toLowerCase(),op=i=>gates[parts[i]].sign;
+    const ports=l===1?'a, b, c':'a, b',width=l===2?'[1:0] ':'', w=l===2?3:2;
+    const lines=[
+      '// First Silicon | Whynomial | '+chips[l],
+      '// Logical simulation only. Pin mapping and physical implementation are separate.',
+      'module '+name+'(input wire '+width+ports+', output wire ['+(w-1)+':0] total);'
+    ];
+    if(l<2) {
+      lines.push('  wire p = a '+op(0)+' b;', '  wire pair_carry = a '+op(1)+' b;');
+      if(!l) lines.push('  assign total = {pair_carry, p};');
+      else lines.push('  wire second_carry = p '+op(3)+' c;',
+        '  assign total[0] = p '+op(2)+' c;', '  assign total[1] = pair_carry '+op(4)+' second_carry;');
+    } else {
+      const map={'A₀':'a[0]','B₀':'b[0]','B₁':'b[1]',Zero:"1'b0",Link:'lo[1]',High:'hi[0]',Low:'lo[0]',Overflow:'hi[1]'};
+      const wire=i=>map[parts[i]];
+      lines.push("  wire [1:0] lo = {1'b0, a[0]} + {1'b0, "+wire(0)+"};",
+        "  wire [1:0] hi = {1'b0, a[1]} + {1'b0, "+wire(1)+"} + {1'b0, "+wire(2)+"};",
+        '  assign total = {'+[5,4,3].map(wire).join(', ')+'};');
+    }
+    lines.push('endmodule','','// To simulate, define TESTBENCH and select tb as the top module.',
+      '`ifdef TESTBENCH','module tb;', '  reg '+width+ports+';', '  wire ['+(w-1)+':0] total;',
+      '  '+name+' dut('+ports+', total);','  initial begin');
+    cases.forEach(({ins,goal},i)=>{
+      lines.push('    {'+ports+'} = '+(l+2)+"'d"+i+'; #1;',
+        '    if (total !== '+w+"'d"+goal+') begin $display("FAIL '+ins.join(' + ')+'"); $finish; end');
+    });
+    lines.push('    $display("PASS '+cases.length+' cases");','    $finish;','  end','endmodule','`endif','');
+    return lines.join('\n');
+  }
+
+  // The first occupied square in reading order is the placement anchor.
+  const shapes = {
+    bend:[[0,0],[0,1],[1,1]], bar:[[0,0],[1,0]], square:[[0,0],[1,0],[0,1],[1,1]],
+    tee:[[0,0],[1,0],[2,0],[1,1]], line:[[0,0],[1,0],[2,0]], zig:[[0,0],[1,0],[1,1],[2,1]]
+  };
+  const tiles=[
+    {w:4,h:4,holes:[3,12],pins:[0,3],limit:9,target:7,
+      blocks:[['Sum','bend'],['Carry','bar'],['Display','square']],
+      links:[[-1,0],[-1,1],[0,2],[1,2],[2,-2]],
+      hint:'The input feeds both Sum and Carry. Leave the square Display near the output.'},
+    {w:5,h:4,holes:[0,9,17],pins:[2,0],limit:12,target:9,
+      blocks:[['Pair','tee'],['Adder','bend'],['Merge','bar'],['Display','square']],
+      links:[[-1,0],[0,1],[0,2],[1,2],[1,3],[2,3],[3,-2]],
+      hint:'Pair and Adder both feed Merge. Try a small gap between them that the Merge bar can fill.'},
+    {w:5,h:5,holes:[4,6,13,20],pins:[0,4],limit:11,target:9,
+      blocks:[['Low','zig'],['High','tee'],['Relay','bar'],['Display','square'],['Bus','line']],
+      links:[[-1,4],[4,0],[4,1],[0,2],[2,1],[0,3],[1,3],[3,-2]],
+      hint:'Try putting the short Relay bar between Low and High. Keep both columns close to the Bus and Display.'}
+  ];
+  function shape(name,turns) {
+    let points=shapes[name];
+    for(let i=0;i<turns;i++)points=points.map(([x,y])=>[-y,x]);
+    points=points.slice().sort(([x,y],[u,v])=>y-v || x-u);
+    const [ax,ay]=points[0];
+    return points.map(([x,y])=>[x-ax,y-ay]);
+  }
+  function cells(t,i,{x,y,r}){
+    return shape(t.blocks[i][1],r).map(([a,b])=>[x+a,y+b]);
+  }
+  function fault(t,places){
+    const taken=new Set();
+    for(let i=0;i<t.blocks.length;i++){
+      const p=places[i];
+      if(!p) continue;
+      if(![p.x,p.y,p.r].every(Number.isInteger)||p.r<0||p.r>3)return 'Choose a grid square.';
+      for(const [x,y] of cells(t,i,p)){
+        const k=y*t.w+x;
+        if(x<0||x>=t.w||y<0||y>=t.h)return 'Part of the block is outside the tile. Rotate it or move the dot inward.';
+        if(t.holes.includes(k))return 'Striped squares are reserved. Keep them clear.';
+        if(taken.has(k))return 'Two blocks overlap. Pick a free square or rotate.';
+        taken.add(k);
+      }
+    }
+    return '';
+  }
+  // Return the same nearest pair for the score and the on-board measurement.
+  function connections(t,places){
+    const groups=places.map((p,i)=>p?cells(t,i,p):[]);
+    groups[-1]=[[-1,t.pins[0]]]; groups[-2]=[[t.w,t.pins[1]]];
+    return t.links.map(([a,b])=>{
+      if(!groups[a].length||!groups[b].length)return null;
+      let best=null;
+      for(const [x,y] of groups[a]) for(const [u,v] of groups[b]){
+        const across=Math.abs(x-u),down=Math.abs(y-v);
+        if(!best||across+down<best.steps)best={x,y,u,v,across,down,steps:across+down};
+      }
+      return best;
+    });
+  }
+  const lengths=(t,places)=>connections(t,places).map(c=>c?.steps??null);
+  // Production is deterministic. Each line is [cost per wafer, good dies, capacity].
+  // Orders expire weekly. A missed delivery stops this run. Inventory carries over.
+  const contracts=[
+    {cash:14,price:3,goal:33,target:38,weeks:[
+      [5,[4,3,3],[7,6,1],'Opening week'],
+      [9,[5,3,2],[7,6,1],'School orders']
+    ],hint:'Compare the price per working chip. A six-chip wafer costs less than two three-chip wafers.'},
+    {cash:18,price:3,goal:42,target:52,weeks:[
+      [4,[5,4,2],[8,6,1],'Steady supply'],
+      [10,[6,3,2],[8,4,0],'Partner closed'],
+      [6,[5,3,2],[8,6,1],'Line reopened']
+    ],hint:'Your partner closes in week 2. Subtract that week’s maximum production from its order. Save at least that many chips in week 1.'},
+    {cash:20,price:3,goal:59,target:68,weeks:[
+      [5,[5,3,2],[8,6,2],'Two lines open'],
+      [7,[6,2,1],[9,5,2],'Lower yields'],
+      [12,[5,4,2],[8,3,1],'Rush order'],
+      [8,[5,3,2],[9,6,1],'Final shipment']
+    ],hint:'Week 2 is expensive. Try building a reserve in week 1, but leave enough cash to buy wafers next week.'}
+  ];
+  function ledger(plan,orders){
+    let cash=plan.cash, stock=0;
+    const log=[];
+    for(const [a,b] of orders){
+      const [demand,x,y]=plan.weeks[log.length];
+      if(![a,b].every(n=>Number.isInteger(n)&&n>=0)||a>x[2]||b>y[2])throw Error('Capacity exceeded');
+      const cost=a*x[0]+b*y[0], made=a*x[1]+b*y[1];
+      const short=Math.max(0,demand-stock-made), deficit=Math.max(0,cost-cash);
+      const income=demand*plan.price;
+      if(deficit || short)return {cash,stock,log,cost,made,income,short,deficit};
+      cash+=income-cost;
+      stock+=made-demand;
+      log.push({cost,made,income,stock,cash,demand});
+    }
+    return {cash,stock,log,complete:log.length===plan.weeks.length};
+  }
+  const api={chips,nick,logic,gates,initialGates,wired,vectors,testCount,verilog,tiles,shape,cells,fault,connections,lengths,contracts,ledger};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else root.Silicon=api;
+})(globalThis);
+
+</script>
+<script>
+// Original projection drawings. Top faces use local board coordinates and
+// verticals stay upright, including the pin shoulders and conveyor rollers.
+(() => {
+  const ink='#172940',milk='#fffced';
+  const iso=(x,y,z=0)=>[.92*(x-y),.48*(x+y)-z];
+  const pt=(...a)=>iso(...a).join(',');
+  const group=(x,y,s,k='')=>`<g transform="translate(${x} ${y})" ${k}>${s}</g>`;
+  const top=(z,s)=>`<g transform="matrix(.92 .48 -.92 .48 0 ${-z})">${s}</g>`;
+  const path=(d,fill='none',w=2,stroke=ink,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
+  const rect=(x,y,w,h,f,r=0,b=2,stroke=ink)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke-width="${b}" stroke="${stroke}"/>`;
+  const circle=(x,y,r,f,w=1.8,c=ink)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const colors=[
+    ['#61e2cd','#29b7af','#078b90'],['#ff8971','#fa6251','#cf4355'],
+    ['#ffda60','#ffad35','#e68031'],['#a999ff','#8872e3','#6452ba'],
+    ['#ecf6ff','#bad5eb','#87a6d3'],['#385073','#243e5a','#102335']
+  ];
+  function block(x,y,z,w,d,h,palette,b=2){
+    const [lid,left,right]=typeof palette==='number'?colors[palette]:palette;
+    const a=x+w,c=y+d,l=z-h;
+    return path('M'+pt(x,c,z)+'L'+pt(a,c,z)+'L'+pt(a,c,l)+'L'+pt(x,c,l)+'Z',left,b)
+      +path('M'+pt(a,c,z)+'L'+pt(a,y,z)+'L'+pt(a,y,l)+'L'+pt(a,c,l)+'Z',right,b)
+      +path('M'+[pt(x,y,z),pt(a,y,z),pt(a,c,z),pt(x,c,z)].join('L')+'Z',lid,b);
+  }
+  function sparkle(x,y,r,fill=milk) {
+    return group(x,y,`<g transform="scale(${r/12})">`+path('M0 -14Q2 -2 12 0Q2 2 0 14Q-2 2 -12 0Q-2 -2 0 -14Z',fill,1.8)+'</g>');
+  }
+  function chip() {
+    const pin=(i,side)=>{
+      const a=-50+i*16.7;
+      const [x,y,w,d]=[[-81,a,26,8],[a,-81,8,26],[56,a,27,8],[a,56,8,27]][side];
+      return block(x,y,-10,w,d,7,2,1.65)+top(-10,rect(x+2,y+2,w-4,2,milk,1,0));
+    };
+    const face=seq(2,s=>seq(7,i=>pin(i,s)))+
+      block(-60,-60,0,120,120,23,5,2.8)+
+      seq(2,s=>seq(7,i=>pin(i,s+2)))+
+      top(0,rect(-54,-54,108,108,'none',2,1.6,'#637fa2')+
+        seq(4,i=>circle(i%2?48:-48,i>1?48:-48,3,i===2?'#ffce50':'#829dbe',1.2))+
+        seq(4,a=>`<g transform="rotate(${a*90})">${seq(6,i=>rect(-35+i*13,-55,5,9,'#7797ae',1,0))}</g>`))+
+      block(-41,-41,5,82,82,7,0,2.3)+
+      top(5,path('M-37 33V-37H37','none',3,'#cbfff1')+
+        rect(-33,-33,66,66,'#2ac5ae',4,1.5,'#128a86'))+
+      seq(7,i=>top(6+i,path('M-10 -28H10V-10H28V10H10V28H-10V10H-28V-10H-10Z',i===6?'#ffe065':'#ff9e37',i===6?2.6:2.8)))+
+      top(13,path('M-7 -14V-25H6M-24 6V-7H-15','none',3,milk));
+    return group(200,106,top(-52,rect(-61,-61,122,122,'#278b8863',6,0))+
+      `<g class="hovering">${face}</g>`)+sparkle(92,50,14,'#ffe977')+sparkle(310,170,9)+sparkle(277,34,7)+sparkle(54,140,7);
+  }
+  function puzzle(){
+    const space=29.5;
+    const tile=(x,y,c,z=11)=>block(-59+x*space+.5,-59+y*space+.5,z,28.5,28.5,z,c,1.7)+
+      top(z,path(`M${-55+x*space} ${-37+y*space}v-18h18`,'none',2.6,'#ffffff9c'));
+    const base=top(-27,rect(-62,-62,124,124,'#ba642e55',7,0))+
+      block(-65,-65,0,130,130,14,5,2.6)+
+      seq(4,j=>seq(4,i=>top(0,rect(-59+i*space,-59+j*space,29,29,'#92acc7',2,1.6))))+
+      seq(4,i=>group(...iso(-52+i*10,65,-7),circle(0,0,2.1,i===0?'#ffcb4a':'#80f0dd',0)))+
+      seq(4,i=>path('M'+pt(65,-50+i*9,-5)+'v4','none',2,'#a1acc0'));
+    // The hovering red L has an exact socket in the back of the tray.
+    const grid=[[0,null,null,3],[0,null,3,3],[0,0,2,3],[4,2,2,2]];
+    const occupied=grid.map((row,j)=>row.map((c,i)=>c===null?'':tile(i,j,c)).join('')).join('');
+    const falling=[[1,0],[2,0],[1,1]];
+    const rails=falling.map(([x,y])=>path('M'+pt(-45+x*space,-45+y*space,2)+'v-48','none',1.6,ink,'stroke-dasharray="4 5"')).join('');
+    return group(200,139,base+occupied+rails+
+      `<g class="hovering">${falling.map(([i,j])=>group(0,-46,tile(i,j,1,15))).join('')}</g>`)+
+      sparkle(83,86,12)+sparkle(304,57,14,'#fff6ae')+sparkle(330,133,7)+sparkle(127,194,6);
+  }
+  function factory(){
+    function stack(x,y,h){
+      const [cx,cy]=iso(x,y,65);
+      return group(cx,cy,
+        path(`M-12 0L-9 -${h}H9L12 0Q0 10 -12 0`,milk,2.2)+
+        seq(2,i=>path(`M${-9.4-i*.6} ${9+i*20-h}q10 6 ${19+i*1.1} 0l.6 10q-10 6 ${-20-i*1.1} 0Z`,'#ff7663',0))+
+        path(`M4 -${h-3}l2 ${h-3}`,'none',6,'#2d326c38')+
+        `<ellipse cy="-${h}" rx="9" ry="4.2" fill="#42496c" stroke="${ink}" stroke-width="2"/>`);
+    }
+    const line=block(23,-4,15,105,38,14,5)+
+      seq(11,i=>top(16,rect(30+i*9,-2,6,34,'#a7bcd6',3,1.4)))+
+      seq(9,i=>group(...iso(48+i*9,34,8),circle(0,0,2.7,'#9eb2c8',1.3)))+
+      seq(2,i=>block(61+i*40,3,22,20,22,5,0,1.8)+block(65+i*40,8,26,12,12,4,5,1.4)+
+        seq(3,j=>block(66+i*40+j*4,20,24,2,3,2,2,.8)));
+    const body=block(-81,-61,2,139,132,12,5,2.4)+
+      block(-72,-52,65,108,109,63,4,2.5)+
+      block(-76,-56,72,116,117,9,3,2.5)+
+      top(72,rect(-69,-49,102,103,'#776cc4',2,2))+
+      seq(2,r=>seq(5,i=>block(-64+i*20,57,53-r*23,13,2,13,r?5:2,1.6)))+
+      seq(3,i=>block(36,-43+13*i,52,3,8,17,0,1.6))+
+      block(36,-4,48,3,39,46,5)+
+      seq(3,i=>path('M'+pt(40,-2,44-i*4)+'L'+pt(40,34,44-i*4),'none',1.8,'#aecce2'))+
+      stack(-49,-21,41)+stack(-12,-24,50)+
+      block(-50,11,81,62,30,11,4,2)+seq(2,i=>top(81,
+        circle(-34+i*30,26,11,'#3b536c',1.8)+circle(-34+i*30,26,5,'#81efda',1.5)))+
+      block(-52,58,35,44,5,34,5,2)+block(-47,63,31,34,1,30,2,2)+
+      seq(3,i=>path('M'+pt(-47,65,25-i*6)+'L'+pt(-13,65,25-i*6),'none',1.6))+
+      line;
+    return group(187,157,top(-20,rect(-81,-61,147,132,'#6249ab4d',4,0)+rect(45,0,93,37,'#6249ab4d',3,0))+body)+
+      sparkle(103,57,9)+sparkle(299,68,15,'#ffec79')+sparkle(345,134,7)+sparkle(66,184,6);
+  }
+  const deco=(i)=>`<g fill="none" stroke="${ink}" stroke-width="2" opacity=".18">
+    ${seq(2,j=>`<g transform="${j?'translate(400 246) rotate(180)':''}">
+      ${seq(3,k=>path(`M-3 ${92+k*19+i*5}H${32+k*15}l28 -28h24`)+circle(88+k*15,64+k*19+i*5,4,'none',2))}
+      ${path('M-4 182H33L50 199H103')+circle(107,199,4,'none',2)}
+    </g>`)}
+    </g>`;
+  const covers=[chip,puzzle,factory].map((draw,i)=>`<svg class="cover" viewBox="0 0 400 246" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${deco(i)}${draw()}</svg>`);
+  const paths={
+    guide:'M12 6C9 4 5 4 2 5v15c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v15',
+    close:'M6 6l12 12M6 18L18 6',arrow:'M4 12H20M13 5l7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
+    play:'M6 4l13 8-13 8Z',reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+    light:'M9 18h6m-5 3h4M9 15Q9 14 7 12a7 7 0 1 1 10 0q-2 2-2 3Z',
+    undo:'M9 4L3 10l6 6M3 10h11q7 0 7 6v4',check:'M4 12l5 5L20 6',
+    chip:'M5 5h14v14H5zM9 9h6v6H9zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3',
+    star:'M12 2l3.1 6.4 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1Z',
+    down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',rotate:'M21 4v6h-6m6 0a9 9 0 1 0-2 8',
+    volume:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
+    mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+    chart:'M4 19h16M6 15V8m6 7V4m6 11v-5',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'
+  };
+  function icon(id,size=20,fill='none'){
+    return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" fill="${fill}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
+  }
+  window.FSart={covers,icon};
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const E=window.Silicon;
+  const {icon,covers}=window.FSart;
+  const $=id=>document.getElementById(id), main=$('main'), dialog=$('popup');
+  const games=[
+    {id:'adder',name:'Adder Builder',topic:'Logic',copy:'Connect logic gates to build a chip that adds two numbers.',action:'Test circuit',
+      rules:['A bit can be 0 (off) or 1 (on). A gate compares two input bits and sends out one bit. Choose a gate for every open socket.',
+        'Each result light has a value. Turn on the lights whose values add up to your prediction. For example, 5 uses the 4 and 1 lights.',
+        'Test checks every input, even the ones you didn’t predict. Review a failed row, change your design and try again.']},
+    {id:'tile',name:'Fit the Tile',topic:'Layout',copy:'Rotate and place blocks to fit the chip with the shortest wires.',action:'Check layout',
+      rules:['Pick a block. Tap the board where its black dot should go, or drag it from the tray. Striped squares are reserved.',
+        'Pick a placed block to move, rotate or lift it. If a rotation won’t fit, lift the block before turning it. On a keyboard, use the arrows and Enter in the grid.',
+        'Each link costs the fewest steps across and down between the closest squares of its two parts. Touching sides cost 1. The IN and OUT pins sit just outside the grid. Wires may cross.']},
+    {id:'tycoon',name:'Chip Tycoon',topic:'Production',copy:'Run a chip factory, fill orders and keep your business in profit.',action:'Run week',
+      rules:['A wafer is a disc where many chips are made at once. In this simulation each factory reports how many working chips it can get from one wafer that week.',
+        'Choose how many wafers to buy on each line. Pay up front with credits. Your customer buys exactly the weekly order at 3 credits per chip.',
+        'All extra chips stay in stock. They earn nothing at the end. Look ahead for closures and low yields. Rewind a week to explore another plan.']}
+  ];
+  const href=(g,l)=>'#'+games[g].id+'/'+(l+1);
+  const key=(g,l)=>g+'-'+l;
+  const units=(n,unit)=>n+' '+unit+(n===1?'':'s');
+  const star=(on,size=21)=>icon('star',size,on?'#ffcc43':'none');
+  const starRow=g=>`<span class="stars" aria-label="${E.chips.filter((_,l)=>best[key(g,l)]).length} of 3 completed">${E.chips.map((_,l)=>star(!!best[key(g,l)],20)).join('')}</span>`;
+  const dataKey='whynomial.first-silicon.v1';
+  const best={}, sessions=new Map();
+  let persistent=true, active=null, context, soundOn=false;
+  function save(){
+    try { localStorage.setItem(dataKey,JSON.stringify(best)); }
+    catch { persistent=false; }
+  }
+  // Re-check saved answers before displaying a score or generating code.
+  function score(g,l,answer){
+    if(g===0){
+      if(!E.wired(l,answer)||!E.vectors(l,answer).every(v=>v.out===v.goal))return null;
+      return E.testCount(l);
+    }
+    if(g===1){
+      const t=E.tiles[l];
+      if(!Array.isArray(answer)||answer.length!==t.blocks.length||answer.some(p=>!p)||E.fault(t,answer))return null;
+      const n=E.lengths(t,answer).reduce((a,b)=>a+b);
+      return n<=t.limit?n:null;
+    }
+    const p=E.contracts[l], run=E.ledger(p,answer);
+    return run.complete&&run.cash>=p.goal?run.cash:null;
+  }
+  try{
+    const saved=JSON.parse(localStorage.getItem(dataKey)||'{}');
+    for(const g of games.keys())for(const l of E.chips.keys()){
+      const k=key(g,l),entry=saved?.[k];
+      if(!entry)continue;
+      try{
+        const n=score(g,l,entry.answer);
+        if(n!==null)best[k]={n,answer:entry.answer,clean:entry.clean===true};
+      }catch{/* Ignore individual invalid records. */}
+    }
+  }catch{/* Games run without storage. */}
+  save();
+
+  function tone(type='tap'){
+    if(!soundOn)return;
+    try{
+      context??=new AudioContext();
+      context.resume().catch(()=>{});
+      const notes={tap:[520],good:[523,659,784,1047],miss:[330,247],move:[392,587]}[type];
+      notes.forEach((hz,i)=>{
+        const t=context.currentTime+i*.095,osc=context.createOscillator(),volume=context.createGain();
+        osc.frequency.value=hz;
+        volume.gain.setValueAtTime(.001,t);
+        volume.gain.exponentialRampToValueAtTime(.09,t+.006);
+        volume.gain.exponentialRampToValueAtTime(.001,t+.13);
+        osc.connect(volume).connect(context.destination);
+        osc.start(t);osc.stop(t+.15);
+      });
+    }catch{soundOn=false;audioLabel();$('announce').textContent='Audio unavailable. You can keep playing silently.';}
+  }
+  function audioLabel(){
+    $('sound').innerHTML=icon(soundOn?'volume':'mute',22);
+    $('sound').title=soundOn?'Mute sound':'Enable sound';
+    $('sound').setAttribute('aria-pressed',String(soundOn));
+  }
+  audioLabel();
+  $('sound').onclick=()=>{soundOn=!soundOn;audioLabel();tone();};
+  $('guide').innerHTML=icon('guide',21)+'<span>How to play</span>';
+  $('journal').innerHTML=icon('chip',20)+'My chips';
+  function modal(title,inside,game=0){
+    dialog.className='g'+game;
+    dialog.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${title}</h2>
+      <button class="quiet" aria-label="Close" id="close">${icon('close',24)}</button></div>${inside}`;
+    $('close').onclick=()=>dialog.close();
+    if(!dialog.open)dialog.showModal();
+    else $('close').focus();
+    dialog.scrollTop=0;
+  }
+  $('guide').onclick=()=>{
+    if(active){
+      const {g,l}=active;
+      modal(games[g].name,`<ol class="rules">${games[g].rules.map(r=>'<li>'+r+'</li>').join('')}</ol>
+        <div class="strip">${extra(g,l)}</div><p>Win a star by completing the challenge. A first try without a hint gets a clean mark, too. Reset keeps your attempt history.</p>`,g);
+    }else modal('How to play',`<p>Follow one chip through all three games, or start anywhere. Each game has three levels.</p>
+      <div class="tour">${games.map((g,i)=>`<a href="${href(i,0)}" class="g${i}"><span class="miniart">${covers[i]}</span><span><b>${g.name}</b>${g.copy}</span>${icon('arrow')}</a>`).join('')}</div>
+      <p>Collect nine stars. Open <b>My chips</b> to revisit your best work, print a project sheet or download a verified circuit. No account or timer needed.</p>
+      <p class="fine">First Silicon is a classroom simulation. No chips are ordered or manufactured.</p>`);
+  };
+  function extra(g,l){
+    if(g===0)return l===2?'A₀ and B₀ are ones. A₁ and B₁ are twos. Low and High are the result bits from each column. Link carries from Low to High. Overflow leaves High. Zero ties an input to 0.':
+      'XOR needs exactly one on. AND needs both on. OR needs at least one on. '+(l?'P is what remains in the ones place after adding A and B.':'The ones and twos lights are often called sum and carry.');
+    if(g===1)return 'Striped squares keep blocks out. The line measures distance, so it can cross any square. A real chip also needs space for routes, power and timing checks.';
+    return 'All prices, wafer sizes, yields and orders are invented for play. You have to deliver every order and reach the final balance.';
+  }
+  const traces=`<svg class="traces" aria-hidden="true" viewBox="0 0 150 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M141 37H106L80 11H46M127 49H78L62 33H14M137 61H101L89 73H68"/>
+    <circle cx="39" cy="11" r="6" fill="#61dfcc"/><circle cx="8" cy="33" r="6" fill="#ffcd55"/><circle cx="61" cy="73" r="6" fill="#bdabfc"/></svg>`;
+  function home(){
+    document.title='First Silicon · Whynomial';
+    main.innerHTML=`<section class="home">
+      <div class="intro">
+        <div class="title">${traces}<h1>First <span>Silicon</span></h1>${traces}</div>
+        <p>Take a chip from its first logic gate to the factory floor.</p>
+      </div>
+      <div class="cards">${games.map((game,g)=>{
+        const next=E.chips.findIndex((_,l)=>!best[key(g,l)]);
+        const progress=E.chips.some((_,l)=>best[key(g,l)]);
+        return `<article class="game g${g}">
+          <div class="art"><span class="tag">0${g+1}</span>${covers[g]}</div>
+          <div class="cardbody">
+            <div class="spread"><h2>${game.name}</h2>${starRow(g)}</div>
+            <p>${game.copy}</p>
+            <a class="btn major" aria-label="${progress?(next<0?'Replay':'Continue'):'Play'} ${game.name}" href="${href(g,Math.max(0,next))}">${icon('play',18,'currentColor')}${progress?(next<0?'Replay':'Continue'):'Play game'}</a>
+          </div>
+        </article>`;
+      }).join('')}</div>
+      <div class="home-note">${star(true,22)} <b>${Object.keys(best).length} of 9 stars</b><span class="divide"></span>
+        ${Object.keys(best).length===9?'Every chip complete!':persistent?'Play in any order. Progress saves on this device.':'Storage is off. Progress lasts until reload.'}</div>
+    </section>`;
+  }
+
+  function fresh(g,l){
+    if(!g)return {parts:E.initialGates(l),prediction:0,last:null};
+    if(g===1)return {places:E.tiles[l].blocks.map(()=>null),turns:E.tiles[l].blocks.map(()=>0),selected:0,history:[]};
+    return {orders:[],a:0,b:0};
+  }
+  function play(g,l){
+    const k=key(g,l),game=games[g];
+    let run=sessions.get(k);
+    if(!run){run={state:fresh(g,l),tries:0,hint:false,done:false};sessions.set(k,run);}
+    const {state:s}=run;
+    active={g,l,run};
+    document.title=game.name+' · '+E.nick[l]+' · First Silicon';
+    main.innerHTML=`<section class="play g${g}">
+      <div class="playhead">
+        <div><a class="back" href="#home">${icon('back',17)} All games</a>
+          <h1>${game.name}</h1></div>
+        <div class="levels">${E.chips.map((_,i)=>`<a href="${href(g,i)}" ${l===i?'aria-current="step"':''} aria-label="Level ${i+1}, ${E.nick[i]}${best[key(g,i)]?', solved':''}">${best[key(g,i)]?star(true,18):''}${i+1}</a>`).join('')}</div>
+      </div>
+      <div class="bench">
+        <div class="brief"><div><div class="kicker">Level 0${l+1} · ${E.nick[l]}</div>
+          <h2>${!g?E.chips[l]:g===1?['Room to spare','Close neighbors','Tight squeeze'][l]:['First order','Factory shutdown','Supply crunch'][l]}</h2></div>
+          <div class="tools"><button id="hint" class="mini">${icon('light',17)} Hint</button><button class="mini" id="reset">${icon('reset',16)} Reset</button></div>
+          <p id="goal"></p>
+        </div>
+        <div id="work"></div>
+        <div class="checkbar">
+          <div id="feedback" role="status"></div>
+          <button id="submit" class="btn major">${game.action} ${icon('arrow',18)}</button>
+        </div>
+      </div>
+      <details class="why"><summary>Inside the chip</summary><p>${extra(g,l)}</p></details>
+    </section>`;
+    const tips=[E.logic[l],E.tiles[l],E.contracts[l]];
+    $('hint').onclick=()=>{
+      if(!run.done)run.hint=true;
+      modal('A little help',`<p>${tips[g].hint}</p><p class="fine">You can still earn the star with a hint. Replay after solving to try for a clean mark.</p>`,g);
+    };
+    function reset(){
+      run.state=fresh(g,l);
+      if(run.done)sessions.delete(k);
+      play(g,l);
+      $('reset').focus({preventScroll:true});
+    }
+    $('reset').onclick=reset;
+    const feedback=$('feedback');
+    function say(message='',kind=''){
+      feedback.className=kind;
+      feedback.textContent=message;
+    }
+    function miss(reason){
+      run.tries++;tone('miss');say(reason,'miss');
+    }
+    function win(answer,lesson){
+      if(run.done)return;
+      const n=score(g,l,answer);
+      if(n===null)return;
+      run.done=true;run.tries++;
+      const clean=run.tries===1&&!run.hint;
+      const prev=best[k],improved=!prev||g===0||(g===1?n<prev.n:n>prev.n);
+      best[k]={...(improved?{n,answer:JSON.parse(JSON.stringify(answer))}:prev),clean:clean||!!prev?.clean};
+      save();tone('good');
+      main.querySelector('[aria-current]').innerHTML=star(true,18)+(l+1);
+      main.querySelector('[aria-current]').setAttribute('aria-label','Level '+(l+1)+', '+E.nick[l]+', solved');
+      const next=[...Array(9).keys()].map(i=>(3*l+g+1+i)%9).find(v=>!best[key(v%3,Math.floor(v/3))]);
+      const nextLink=next===undefined?'#chips':href(next%3,Math.floor(next/3));
+      const nextName=next===undefined?'My chips':games[next%3].name+' · '+E.nick[Math.floor(next/3)];
+      const target=g===1?E.tiles[l].target:E.contracts[l].target;
+      const verdict=g===0?n+' of '+n+' tests passed':(g===1?n+' wire steps':n+' credits left')+(n===target?' · Best possible':'');
+      const celebrate=()=>{
+        modal(next===undefined?'All nine stars!':E.nick[l]+' · Challenge complete',`
+          <div class="trophy">${star(true,56)}<div><b>${verdict}</b><span>${clean?'✓ Clean solve':run.tries+(run.tries===1?' try':' tries')+(run.hint?' · Hint used':'')} · ${Object.keys(best).length}/9 stars</span></div></div>
+          <p>${lesson}</p>
+          ${g===0?'<div class="demo-actions"><button id="probe" class="mini">Try my chip</button><button id="download" class="textbtn">'+icon('down',18)+' Download circuit (.v)</button></div>':''}
+          <div class="ends"><a class="btn major" href="${nextLink}">${nextName} ${icon('arrow',18)}</a>
+          <div class="spread"><button class="mini" id="again">Play again</button>
+          ${l<2?`<a class="textbtn" href="${href(g,l+1)}">Level ${l+2} →</a>`:'<a class="textbtn" href="#home">All games →</a>'}</div></div>`,g);
+        if(!g){
+          $('download').onclick=()=>download(l,answer);
+          $('probe').onclick=()=>tryChip(l,answer,celebrate);
+        }
+        $('again').onclick=()=>{dialog.close();reset();};
+      };
+      main.querySelectorAll('#work button:not(#review):not(#history):not([data-link])').forEach(b=>b.disabled=true);
+      $('hint').disabled=true;
+      $('reset').innerHTML=icon('reset',16)+' Replay';
+      $('submit').innerHTML='Results '+icon('arrow',18);
+      $('submit').onclick=celebrate;
+      say(verdict,'good');
+      celebrate();
+      sessions.delete(k);
+    }
+    [adder,tile,tycoon][g](l,s,{say,miss,win,run});
+  }
+  // Use the player's own gates for the switches on the virtual demo board.
+  function tryChip(l,parts,back){
+    const rows=E.vectors(l,parts);
+    const pins=[['A','B'],['A','B','C'],['A₁','A₀','B₁','B₀']][l];
+    let mask=0;
+    modal(E.nick[l]+' · Demo board',`
+      <p>${l===2?'Set A and B with their twos and ones switches. Can you make a total of 6?':l===1?'C is the incoming carry. What changes when you flip it?':'Try each pair of switches. When does the twos light turn on?'}</p>
+      <div class="demo">
+        <div class="dout">${(l===2?[4,2,1]:[2,1]).map(n=>`<div data-weight="${n}"><span class="lamp"></span>${n}</div>`).join('')}</div>
+        <div class="trace-chip"><span>${icon('chip',22)} FS · ${E.nick[l]}</span></div>
+        <div class="din">${pins.map((pin,i)=>`<button data-in="${1<<(pins.length-i-1)}" aria-pressed="false">${pin}<span></span><b>0</b></button>`).join('')}</div>
+      </div>
+      <output id="equation" aria-live="polite"></output>
+      <div class="demo-actions"><button id="leave-demo" class="mini">${icon('back',16)} Back</button>
+      <button id="save-code" class="textbtn">${icon('down',17)} Download circuit (.v)</button></div>
+      <p class="fine">Your Verilog file contains the circuit and tests for all ${rows.length} inputs. It still needs a physical design before it could be made into a chip.</p>`,0);
+    const draw=()=>{
+      const {ins,out}=rows[mask];
+      dialog.querySelectorAll('[data-weight]').forEach(led=>led.classList.toggle('lit',!!(out&+led.dataset.weight)));
+      $('equation').textContent=ins.join(' + ')+' = '+out;
+    };
+    dialog.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{
+      const bit=+b.dataset.in;
+      mask^=bit;
+      b.setAttribute('aria-pressed',!!(mask&bit));
+      b.querySelector('b').textContent=mask&bit?1:0;
+      tone();draw();
+    });
+    $('leave-demo').onclick=()=>back?back():dialog.close();
+    $('save-code').onclick=()=>download(l,parts);
+    draw();
+  }
+
+
+  function download(l,parts){
+    const url=URL.createObjectURL(new Blob([E.verilog(l,parts)],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='fs_'+E.nick[l].toLowerCase()+'.v';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }
+
+  function adder(l,s,{say,miss,win}){
+    const puzzle=E.logic[l],lights=l===2?[4,2,1]:[2,1];
+    $('goal').textContent=puzzle.description;
+    const row=([inputs,label,opts],i)=>{
+      const fixed=!opts.includes(' ');
+      const from=inputs.split(', ').map(x=>`<span>${x}</span>`).join('');
+      return `<div class="socket ${fixed?'fixed':''}">
+        <div class="pins">${from}</div>
+        <div class="choices" role="group" aria-label="${inputs} to ${label}">
+          ${fixed?`<b>${opts}</b> · wired`:opts.split(' ').map(part=>`<button data-row="${i}" data-choice="${part}" aria-pressed="${s.parts[i]===part}">${part}</button>`).join('')}
+        </div><b class="output">${label}</b>
+      </div>`;
+    };
+    $('work').innerHTML=`<div class="columns logic">
+      <div class="panel circuit">
+        <div class="boardlabel"><b>${icon('chip',18)} ${l===2?'Connect the pins':'Choose your gates'}</b><span>${E.nick[l]}–0${l+1}</span></div>
+        <div class="sockets">${puzzle.rows.map(row).join('')}</div>
+        ${l===2?`<p class="legend"><b>Link</b> comes from Low. <b>Overflow</b> comes from High. <b>Zero</b> supplies a 0.</p>`:
+          `<div class="legend">${Object.entries(E.gates).map(([id,g])=>`<span><b>${id}</b> ${g.rule}</span>`).join('')}</div>`}
+      </div>
+      <div class="readout">
+        <div class="kicker">Your prediction</div>
+        <h3>${puzzle.task}</h3>
+        <p>Tap lights to switch them on. Add their values to show the answer.</p>
+        <div class="lamps">${lights.map(n=>`<button data-bit="${n}" aria-label="Value ${n}" aria-pressed="${!!(s.prediction&n)}"><span class="lamp"></span><b>${n}</b></button>`).join('')}</div>
+        <div id="report"></div>
+      </div>
+    </div>`;
+    const check=$('submit');
+    const update=()=>{
+      const empty=s.parts.filter(x=>!x).length;
+      say(empty?empty+(empty===1?' connection left.':' connections left.'):!s.prediction?'Set your prediction lights.':'Ready to check every input.');
+      const v=s.last;
+      $('report').innerHTML=v?`<button class="textbtn" id="review">${icon('chart',18)} Last test · ${v.filter(x=>x.out===x.goal).length}/${v.length} passed</button>`:
+        `<span class="fine">Your circuit will face ${E.testCount(l)} input tests.</span>`;
+      if(v)$('review').onclick=()=>modal('Last circuit test',`<p>Each row shows one input combination in decimal. The final column is your circuit’s result.</p>${table(v)}`,0);
+    };
+    const table=v=>`<table><thead><tr><th>Input</th><th>Goal</th><th>Result</th></tr></thead>
+      <tbody>${v.map(r=>`<tr class="${r.goal!==r.out?'wrong':''}"><td>${r.ins.join(' + ')}</td><td>${r.goal}</td><td>${r.out} ${r.goal===r.out?'✓':'✕'}</td></tr>`).join('')}</tbody></table>`;
+    main.querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>{
+      s.parts[+b.dataset.row]=b.dataset.choice;
+      b.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+      tone();update();
+    });
+    main.querySelectorAll('[data-bit]').forEach(b=>b.onclick=()=>{
+      s.prediction^=+b.dataset.bit;
+      b.setAttribute('aria-pressed',!!(s.prediction&+b.dataset.bit));tone('move');update();
+    });
+    check.onclick=()=>{
+      if(!E.wired(l,s.parts))return say('Make a choice in every open row first.','miss');
+      if(!s.prediction)return say('Tap at least one light to predict a nonzero total.','miss');
+      s.last=E.vectors(l,s.parts);
+      const failed=s.last.find(v=>v.out!==v.goal);
+      update();
+      if(s.prediction!==puzzle.prediction)return miss('Your lights show '+s.prediction+'. Add the inputs again and check the light values.');
+      if(failed)return miss(failed.ins.join(' + ')+' gave '+failed.out+' instead of '+failed.goal+'. '+(l===2?'Trace the carry and the three result wires.':(failed.out&1)!==(failed.goal&1)?'Check the ones gate.':'Check the carry path.'));
+      win(s.parts,puzzle.lesson);
+    };
+    update();
+  }
+
+  function glyph(t,i,r){
+    const points=E.shape(t.blocks[i][1],r),xs=points.map(p=>p[0]),left=Math.min(...xs);
+    const w=(Math.max(...xs)-left+1)*15,h=(points.at(-1)[1]+1)*15;
+    return `<svg aria-hidden="true" class="glyph c${i}" viewBox="-1 -1 ${w+2} ${h+2}">${points.map(([x,y])=>`<rect x="${(x-left)*15}" y="${y*15}" width="15" height="15" rx="2" fill="var(--piece)" stroke="currentColor" stroke-width="1.5"/>`).join('')}<circle cx="${7.5-left*15}" cy="7.5" r="3.1" fill="currentColor"/></svg>`;
+  }
+  function partsGrid(t,places){
+    const grid=Array(t.w*t.h).fill(-1);
+    places.forEach((p,i)=>{if(p)for(const [x,y] of E.cells(t,i,p))grid[y*t.w+x]=i;});
+    return grid;
+  }
+  function tile(l,s,{say,miss,win}){
+    const t=E.tiles[l], name=i=>i===-1?'IN':i===-2?'OUT':t.blocks[i][0];
+    $('goal').textContent='Fit every block in '+t.limit+' wire steps or fewer. Choose a block and tap where its black dot goes. Keep striped squares clear.';
+    $('work').innerHTML=`<div class="columns tile">
+      <div class="panel floor">
+        <div id="tray" aria-label="Blocks">${t.blocks.map((_,i)=>`<button data-piece="${i}" class="c${i}"></button>`).join('')}</div>
+        <div class="floorarea" style="--w:${t.w};--h:${t.h}">
+          <span class="pad in" style="--y:${t.pins[0]}">IN</span><span class="pad out" style="--y:${t.pins[1]}">OUT</span>
+          <div id="grid" role="group" aria-label="Tile, ${t.h} rows and ${t.w} columns">
+          ${Array.from({length:t.w*t.h},(_,i)=>`<button data-cell="${i}" tabindex="${i===0?0:-1}"></button>`).join('')}</div>
+          <div class="ruler" aria-hidden="true"><svg id="wire" viewBox="0 0 ${t.w} ${t.h}" preserveAspectRatio="none"></svg></div>
+        </div>
+        <div class="edit"><button class="mini" id="turn">${icon('rotate',16)} Rotate</button><button class="mini" id="lift">${icon('trash',16)} Lift</button><button class="mini" id="undo">${icon('undo',16)} Undo</button></div>
+      </div>
+      <div class="readout">
+        <div class="spread"><h3>Wire length</h3><strong id="count"></strong></div>
+        <p>Tap a measured link to trace it. Count across and down between the nearest squares. Touching sides cost 1 step.</p>
+        <div class="meters" id="links"></div>
+        <div class="fine">Shortest possible · ${t.target} steps</div>
+      </div>
+    </div>`;
+    const grid=$('grid'),buttons=Array.from(grid.children),tray=Array.from($('tray').children);
+    const position=(i,r=s.turns[s.selected])=>({x:i%t.w,y:Math.floor(i/t.w),r});
+    const trial=p=>s.places.map((old,i)=>i===s.selected?p:old);
+    const remember=()=>s.history.push({places:s.places.slice(),turns:s.turns.slice(),selected:s.selected});
+    let occupied,links,trace=-1;
+    function showTrace(k){
+      trace=links[k]?k:-1;
+      $('links').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.link===trace));
+      const wire=$('wire');
+      wire.replaceChildren();
+      if(trace<0)return;
+      const {x,y,u,v,across,down,steps}=links[k];
+      const X=a=>a<0?-.04:a>=t.w?t.w+.04:a+.73;
+      const Y=a=>a+.74;
+      const points=[[X(x),Y(y)]];
+      // Keep vertical measurements inside the grid even when a pin is outside.
+      const verticalFirst=u===t.w;
+      if(verticalFirst&&down)points.push([X(x),Y(v)]);
+      if(!verticalFirst&&down)points.push([X(u),Y(y)]);
+      points.push([X(u),Y(v)]);
+      const line='<polyline points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+      wire.innerHTML=line+line+points.map(([a,b])=>`<circle cx="${a}" cy="${b}" r=".072"/>`).join('');
+      const [a,b]=t.links[k];
+      say(name(a)+' to '+name(b)+' · '+across+' across + '+down+' down = '+units(steps,'step')+'.');
+    }
+    $('links').onclick=e=>{
+      const btn=e.target.closest('[data-link]');
+      if(!btn||btn.disabled)return;
+      const k=+btn.dataset.link;
+      if(trace===k){showTrace(-1);say('Select a link to measure its length.');}
+      else {
+        showTrace(k);
+        const box=grid.getBoundingClientRect();
+        if(box.top<0||box.bottom>main.querySelector('.checkbar').getBoundingClientRect().top){
+          grid.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }
+      }
+    };
+    function draw(msg){
+      const i=s.selected;
+      occupied=partsGrid(t,s.places);
+      tray.forEach((el,j)=>{
+        el.setAttribute('aria-pressed',j===i);
+        el.setAttribute('aria-label',name(j)+(s.places[j]?', placed':'')+', rotation '+90*s.turns[j]+' degrees');
+        el.innerHTML=glyph(t,j,s.turns[j])+`<span>${name(j)}</span>${s.places[j]?'<i>✓</i>':''}`;
+      });
+      buttons.forEach((b,k)=>{
+        const j=occupied[k],hole=t.holes.includes(k),{x,y}=position(k);
+        const anchor=j>=0&&s.places[j].x===x&&s.places[j].y===y;
+        b.className=hole?'hole':j<0?'':('part c'+j+(j===i?' selected':'')+(anchor?' anchor':''));
+        b.textContent=j<0?'':name(j)[0];
+        b.setAttribute('aria-label',`Row ${y+1} column ${x+1}, ${hole?'reserved':j<0?'empty':name(j)+(anchor?', anchor':'')}`);
+      });
+      links=E.connections(t,s.places);
+      const sum=links.reduce((n,c)=>n+(c?.steps||0),0), left=s.places.filter(x=>!x).length;
+      $('links').innerHTML=t.links.map(([a,b],k)=>`<button data-link="${k}" ${links[k]?'':'disabled'} class="${[a,b].includes(i)?'highlight':''}"><span>${name(a)} — ${name(b)}</span><b>${links[k]?.steps??'·'}</b></button>`).join('');
+      showTrace(-1);
+      $('count').textContent=sum+' / '+t.limit;
+      $('count').className=sum>t.limit?'over':'';
+      $('undo').disabled=!s.history.length;
+      $('lift').disabled=!s.places[i];
+      say(msg||(left?name(i)+' selected · '+left+' left to place.':sum<=t.limit?'Within budget. Check your layout!':units(sum-t.limit,'step')+' over. Move a block to shorten a link.'));
+    }
+    function choose(j){s.selected=j;draw();tone();}
+    function drop(k){
+      const p=position(k),places=trial(p),problem=E.fault(t,places);
+      if(problem){tone('miss');return say(problem,'miss');}
+      remember();
+      s.places=places;
+      const next=s.places.findIndex(x=>!x);
+      if(next>=0)s.selected=next;
+      draw();tone('move');
+    }
+    function clearPreview(){
+      buttons.forEach(b=>b.classList.remove('ghost','invalid'));
+    }
+    function preview(k){
+      clearPreview();
+      if(k<0)return;
+      const p=position(k),invalid=E.fault(t,trial(p));
+      for(const [x,y] of E.cells(t,s.selected,p)){
+        if(x>=0 && y>=0 && x<t.w && y<t.h)buttons[y*t.w+x].classList.add(invalid?'invalid':'ghost');
+      }
+    }
+    function focus(k){
+      buttons.forEach((b,i)=>b.tabIndex=i===k?0:-1);
+    }
+    buttons.forEach((b,k)=>{
+      b.onclick=()=>{
+        clearPreview();focus(k);
+        if(occupied[k]>=0&&occupied[k]!==s.selected)choose(occupied[k]);else drop(k);
+      };
+      b.onpointerenter=e=>{if(e.pointerType==='mouse'&&occupied[k]<0)preview(k);};
+      b.onpointerleave=clearPreview;
+      b.onkeydown=e=>{
+        const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-t.w,ArrowDown:t.w}[e.key];
+        if(!d)return;
+        e.preventDefault();
+        if(buttons[k+d]&&Math.abs((k+d)%t.w-k%t.w)<=1){focus(k+d);buttons[k+d].focus();}
+      };
+    });
+    tray.forEach((b,i)=>{
+      b.onclick=()=>choose(i);
+      let start;
+      const at=e=>Number(document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]')?.dataset.cell??-1);
+      b.onpointerdown=e=>{
+        if(e.button!==0||!e.isPrimary)return;
+        start=[e.clientX,e.clientY];b.setPointerCapture(e.pointerId);
+      };
+      b.onpointermove=e=>{
+        if(!start)return;
+        if(start.length===2&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>6){
+          choose(i);start.push(1);
+        }
+        if(start.length>2)preview(at(e));
+      };
+      b.onpointerup=e=>{
+        if(!start)return;
+        if(start.length>2){
+          const k=at(e);clearPreview();
+          if(k>=0)drop(k);
+          // Ignore the synthetic click that follows this drag.
+          b.addEventListener('click',ignore,{capture:true,once:true});
+          setTimeout(()=>b.removeEventListener('click',ignore,true),0);
+        }
+        start=null;
+      };
+      const ignore=e=>e.stopImmediatePropagation();
+      b.onlostpointercapture=b.onpointercancel=()=>{start=null;clearPreview();};
+    });
+    $('turn').onclick=()=>{
+      const i=s.selected, r=(s.turns[i]+1)%4, current=s.places[i];
+      const places=current?trial({...current,r}):s.places;
+      if(E.fault(t,places))return say('No room to turn here. Lift the block, then rotate.','miss');
+      remember();s.turns[i]=r;s.places=places;draw();tone();
+    };
+    $('lift').onclick=()=>{remember();s.places=trial(null);draw();tone();};
+    $('undo').onclick=()=>{if(s.history.length)Object.assign(s,s.history.pop());draw();tone();};
+    $('submit').onclick=()=>{
+      if(s.places.some(p=>!p))return say('Place every block before checking.','miss');
+      const lens=E.lengths(t,s.places),sum=lens.reduce((a,b)=>a+b);
+      const [a,b]=t.links[lens.indexOf(Math.max(...lens))];
+      if(sum>t.limit)return miss('Trim '+units(sum-t.limit,'step')+'. Check '+name(a)+' to '+name(b)+' and the links that move with it.');
+      win(s.places,'Your '+t.blocks.length+' blocks fit. The '+t.links.length+' links cost '+sum+' steps. '+(sum===t.target?'This is a shortest layout.':'Try a replay to reach '+t.target+'. Moving one block can change several links.'));
+    };
+    draw();
+  }
+
+  function tycoon(l,s,{say,miss,win,run}){
+    const p=E.contracts[l];
+    $('goal').textContent=`Deliver every order of ${E.nick[l]} chips and finish with at least ${p.goal} credits. Buy wafers before you get paid. Extra chips carry over to the next week.`;
+    $('work').innerHTML=`<div class="columns fab">
+      <div class="panel production">
+        <div class="factory-head"><div class="miniart">${covers[2]}</div>
+        <div><div class="kicker" id="week"></div><h3 id="event"></h3></div></div>
+        <div class="balance"><div>Credits <b id="cash"></b></div><div>In stock <b id="stock"></b></div><div>Order <b id="order"></b></div></div>
+        <p class="pick">Choose wafers <span>1 wafer = 1 batch</span></p>
+        ${['a','b'].map((x,i)=>`<div class="line">
+          <span class="wafer w${x}" aria-hidden="true"></span>
+          <div><b>${i?'Partner':'Local'} fab</b><small id="rate${x}"></small></div>
+          <div class="counter"><button id="less${x}" aria-label="Remove ${i?'partner':'local'} wafer">${icon('minus',16)}</button>
+          <b id="num${x}"></b><button id="more${x}" aria-label="Add ${i?'partner':'local'} wafer">${icon('plus',16)}</button></div>
+        </div>`).join('')}
+        <div class="spread subtotal"><span id="cost"></span><span id="made"></span></div>
+        <div class="conveyor" aria-hidden="true"></div>
+      </div>
+      <div class="readout forecast">
+        <div class="spread"><h3>Order book</h3><button id="rewind" class="mini">${icon('undo',15)} Rewind</button></div>
+        <p>Earn ${p.price} credits per chip delivered. Customers buy only what they ordered.</p>
+        <div id="schedule"></div>
+        <p class="fine">Each line lists chips per wafer × available wafers. Leftover stock has no resale value.</p>
+        <div class="spread"><button class="textbtn" id="history">${icon('chart',16)} Ledger</button><span class="fine">Best · ${p.target} credits</span></div>
+      </div>
+    </div>`;
+    const book=()=>E.ledger(p,s.orders), trial=()=>E.ledger(p,[...s.orders,[s.a,s.b]]);
+    function draw(){
+      const i=s.orders.length, v=book(), week=p.weeks[i];
+      const q=trial();
+      $('week').textContent='Week '+(i+1)+' / '+p.weeks.length;
+      $('event').textContent=week[3];$('cash').textContent=v.cash;$('stock').textContent=v.stock;$('order').textContent=week[0];
+      ['a','b'].forEach((x,j)=>{
+        const [c,n,max]=week[j+1];
+        $('rate'+x).textContent=max?c+' credits → '+n+' chips':'Closed this week';
+        $('num'+x).textContent=s[x];
+        $('less'+x).disabled=s[x]===0;
+        $('more'+x).disabled=s[x]===max;
+      });
+      $('cost').textContent='Spend '+(s.a*week[1][0]+s.b*week[2][0])+' credits';
+      $('made').textContent='Make '+(s.a*week[1][1]+s.b*week[2][1])+' chips';
+      $('rewind').disabled=!i;
+      $('schedule').innerHTML=p.weeks.map(([d,a,b],j)=>`<div class="week ${i===j?'current':''}">
+        <b>${j<i?'✓ ':''}W${j+1}</b><div><b>${d} chips</b>
+        <small>${[a,b].map(([c,n,m],h)=>(h?'Partner ':'Local ')+(m?n+' × '+m+' at '+c:'closed')).join(' · ')}</small></div></div>`).join('');
+      const rest=v.stock+s.a*week[1][1]+s.b*week[2][1]-week[0];
+      say(q.deficit?'Over budget by '+units(q.deficit,'credit')+'.':rest<0?'You need '+units(-rest,'more chip')+' this week.':'Ready to ship. '+units(rest,'chip')+' will stay in stock.');
+    }
+    ['a','b'].forEach(x=>{
+      $('more'+x).onclick=()=>{s[x]++;draw();tone();};
+      $('less'+x).onclick=()=>{s[x]--;draw();tone();};
+    });
+    $('rewind').onclick=()=>{
+      if(!s.orders.length)return;
+      [s.a,s.b]=s.orders.pop();draw();tone();
+    };
+    $('history').onclick=()=>modal('Production ledger',`<p>Starting balance · ${p.cash} credits. The last column is the cash left after selling the order.</p>
+      ${!s.orders.length?'<p>Run your first week to see the ledger.</p>':`<table><thead><tr><th>Week</th><th>Spent</th><th>Sold for</th><th>Stock</th><th>Cash</th></tr></thead><tbody>
+      ${book().log.map((v,i)=>`<tr><td>${i+1}</td><td>${v.cost}</td><td>${v.income}</td><td>${v.stock}</td><td>${v.cash}</td></tr>`).join('')}</tbody></table>`}`,2);
+    $('submit').onclick=()=>{
+      const q=trial();
+      if(q.deficit)return miss('You need '+units(q.deficit,'more credit')+' up front. Buy fewer wafers or rewind.');
+      if(q.short)return miss('Short by '+units(q.short,'chip')+'. Increase production'+(s.orders.length?' or rewind to build inventory.':'.'));
+      if(q.complete&&q.cash<p.goal)return miss('You would finish with '+q.cash+' credits. Save '+(p.goal-q.cash)+' more. Change this order or rewind.');
+      s.orders.push([s.a,s.b]);
+      const week=q.log.at(-1);
+      if(q.complete){
+        $('week').textContent='All orders filled';
+        $('event').textContent='Run complete';
+        $('order').textContent='✓';
+        $('schedule').querySelector('.current b').textContent='✓ W'+s.orders.length;
+        $('history').disabled=false;
+        $('stock').textContent=q.stock;$('cash').textContent=q.cash;
+        win(s.orders,'You shipped '+q.log.reduce((a,b)=>a+b.demand,0)+' chips and made '+(q.cash-p.cash)+' credits in profit. '+(q.stock?units(q.stock,'chip')+' went unsold.':'You used every working chip.'));
+        return;
+      }
+      s.a=s.b=0;draw();
+      say('Shipped '+week.demand+' chips for '+week.income+' credits. Plan week '+(s.orders.length+1)+'.','good');
+      tone('move');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        main.querySelector('.conveyor').animate([{backgroundPosition:'0 0'},{backgroundPosition:'80px 0'}],{duration:580});
+      }
+    };
+    draw();
+  }
+
+  function notebook(){
+    document.title='My chips · First Silicon';
+    const count=Object.keys(best).length;
+    main.innerHTML=`<section class="notebook">
+      <a href="#home" class="back">${icon('back',17)} All games</a>
+      <div class="spread"><h1>My chips</h1><button id="print" class="mini">Print projects</button></div>
+      <p>${count===9?'All three chips complete!':'Follow each chip through all three games.'} ${count} of 9 stars collected. ${persistent?'Saved in this browser.':'Temporary progress only.'}</p>
+      ${E.chips.map((chip,l)=>`<article class="record">
+        <div class="record-title"><div><div class="kicker">Chip 0${l+1}</div><h2>${E.nick[l]} · ${chip}</h2></div>
+          <span class="stars">${games.map((_,g)=>star(!!best[key(g,l)])).join('')}</span></div>
+        <div class="stages">${games.map((game,g)=>{
+          const record=best[key(g,l)];
+          return `<div class="g${g}"><div class="kicker">${game.topic} ${record?.clean?'· ✓ Clean':''}</div>
+          ${record?recordView(g,l,record):'<p>Ready to try</p>'}
+          <div class="record-links"><a class="textbtn" href="${href(g,l)}">${record?'Replay':game.name} →</a>
+            ${record&&!g?`<button class="textbtn" data-probe="${l}">Try chip</button><button class="textbtn" data-export="${l}">${icon('down',16)} Verilog</button>`:''}</div></div>`;
+        }).join('')}</div></article>`).join('')}
+      <p class="fine">Clean means a first try without a hint. Your best scores and clean marks are kept across replays. Verilog files describe the logic of your verified adders and include optional simulation tests. Layouts and factory runs are simplified exercises. No fabrication order is placed.</p>
+    </section>`;
+    $('print').onclick=()=>window.print();
+    main.querySelectorAll('[data-probe]').forEach(b=>b.onclick=()=>{
+      const l=+b.dataset.probe;
+      tryChip(l,best[key(0,l)].answer);
+    });
+    main.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{
+      const l=+b.dataset.export;
+      download(l,best[key(0,l)].answer);
+    });
+  }
+  function recordView(g,l,{n,answer}){
+    if(!g)return `<b>${n} of ${n} input tests passed</b><p>${answer.map((a,i)=>E.logic[l].rows[i][l===2?0:1]+' · '+a).join('<br>')}</p>`;
+    if(g===1){
+      const t=E.tiles[l];
+      return `<b>${n} wire steps</b><div class="tileprint" style="--w:${t.w}">${partsGrid(t,answer).map((i,k)=>`<span class="c${i}">${i<0?t.holes.includes(k)?'×':'':t.blocks[i][0][0]}</span>`).join('')}</div><small>${t.blocks.map(b=>b[0]).join(' · ')}</small>`;
+    }
+    return `<b>${n} credits left</b><p>Wafers · Local / Partner<br>${answer.map(([a,b],i)=>'Week '+(i+1)+' · '+a+' / '+b).join('<br>')}</p>`;
+  }
+  function route(){
+    dialog.close();active=null;
+    const [slug,level]=location.hash.slice(1).split('/');
+    const g=games.findIndex(x=>x.id===slug);
+    if(g>=0)play(g,/^[123]$/.test(level)?Number(level)-1:0);
+    else if(slug==='chips')notebook();
+    else home();
+    main.focus({preventScroll:true});window.scrollTo(0,0);
+  }
+  document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
+  window.addEventListener('hashchange',route);
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  route();
+})();
+
+</script>
+</body>
+</html>
