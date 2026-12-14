@@ -74,12 +74,12 @@
       <text x="211" y="78">XOR</text><text x="211" y="135">AND</text>
       <path fill="none" stroke="currentColor" stroke-width="1.6" d="M188 73H129V80 M188 130H148 M80 37L65 50"/>
     </g></svg><figcaption>Top edge of Pip · Routes simplified and widened for visibility. The small blocks beside the gates help drive the signals.</figcaption></figure>
-    <p><a href="#board">Change the inputs ↑</a> · <a href="pip-layout.png">Open the full layout ↗</a></p>
+    <p><a href="#board">Change the inputs ↑</a> · <a href="pip-layout.png">Open the full layout ↗</a> · <a href="https://github.com/whynomial/FirstSilicon-Pip">Get Pip’s source on GitHub ↗</a></p>
     <p>Whynomial connected the two gate functions to chip pins and used LibreLane to place and wire the circuit in a 161 × 111.52 µm tile. The source and the routed circuit each passed 2,048 input and control combinations in simulation. The layout matched the circuit and passed all 19 local Tiny Tapeout prechecks.</p>
     <details><summary>How would this become a physical chip?</summary>
       <p>In the <a href="https://github.com/TinyTapeout/ttsky-verilog-template">Tiny Tapeout SKY130 template</a>, map A and B to inputs 0 and 1. Send ones and twos to outputs 0 and 1. Tie the remaining outputs low and disable bidirectional drivers. The game’s Verilog describes the arithmetic. A wrapper adds those connections.</p>
       <p>Rebuild the wrapped design for the chosen fabrication run, review the layout checks and rerun the tests on its gates. An instructor would then review submission terms, costs and timing before ordering. On a returned board, select Pip and compare each switch setting with your table.</p>
-      <p><b>Current stage</b> · Local layout and simulation. No fabrication order has been placed.</p>
+      <p><a href="https://github.com/whynomial/FirstSilicon-Pip/actions">View the automated hardware checks ↗</a>. No fabrication order has been placed.</p>
     </details>
   </section>
   <section class="shelf"><p class="label">Explore further</p>
